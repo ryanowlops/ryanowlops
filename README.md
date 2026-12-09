@@ -27,6 +27,17 @@ I build **autonomous agent harnesses** (production agentic runtimes with reflex 
 <table>
 <tr>
 <td width="50%" valign="top">
+  <h3><a href="https://github.com/ryanowlops/vemotnha">vemotnha</a></h3>
+  <p>Active project in progress.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Tech-Mixed-2dd4bf?style=flat-square" alt="Mixed" />
+    <img src="https://img.shields.io/badge/Stars-0%20stars-f59e0b?style=flat-square" alt="0 stars" />
+    <img src="https://img.shields.io/badge/Forks-0%20forks-818cf8?style=flat-square" alt="0 forks" />
+    <img src="https://img.shields.io/badge/Commits-0%20commits-38bdf8?style=flat-square" alt="0 commits on main" />
+    <img src="https://img.shields.io/badge/Updated-Dec%2008%2C%202026-64748b?style=flat-square" alt="Updated Dec 08, 2026" />
+  </p>
+</td>
+<td width="50%" valign="top">
   <h3><a href="https://github.com/ryanowlops/web-hrm-ai">web-hrm-ai</a></h3>
   <p>Web HRM tich hop AI - Flask + React JS (do an)</p>
   <p>
@@ -37,6 +48,8 @@ I build **autonomous agent harnesses** (production agentic runtimes with reflex 
     <img src="https://img.shields.io/badge/Updated-Nov%2013%2C%202026-64748b?style=flat-square" alt="Updated Nov 13, 2026" />
   </p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/ryanowlops/faker">faker</a></h3>
   <p>Active project in progress.</p>
@@ -48,8 +61,6 @@ I build **autonomous agent harnesses** (production agentic runtimes with reflex 
     <img src="https://img.shields.io/badge/Updated-Aug%2008%2C%202026-64748b?style=flat-square" alt="Updated Aug 08, 2026" />
   </p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/ryanowlops/mini-chat">mini-chat</a></h3>
   <p>Active project in progress.</p>
@@ -61,7 +72,6 @@ I build **autonomous agent harnesses** (production agentic runtimes with reflex 
     <img src="https://img.shields.io/badge/Updated-Jun%2026%2C%202026-64748b?style=flat-square" alt="Updated Jun 26, 2026" />
   </p>
 </td>
-<td width="50%" valign="top"></td>
 </tr>
 </table>
 <!-- FEATURED-PROJECTS:END -->
