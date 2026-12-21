@@ -1,0 +1,35 @@
+name: Kame Island contributions
+
+on:
+  schedule:
+    - cron: "17 17 * * *"   # daily 00:17 Asia/Saigon
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Regenerate Kame Island panel
+        run: python3 scripts/kame_island.py
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet assets/kame-island.svg; then
+            echo "No contribution changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/kame-island.svg
+          git commit -m "Update Kame Island contributions"
+          git push
