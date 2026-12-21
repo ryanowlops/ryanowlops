@@ -6,6 +6,8 @@ Fetches live data from the public contributions API and regenerates
 assets/kame-island.svg. Run by .github/workflows/kame-island.yml daily.
 Artwork: assets/kame-art.webp (embedded compressed). Fonts are subset-embedded
 so Vietnamese text renders identically everywhere.
+Animation is SMIL only (<animate>/<animateTransform>), like the reference
+profile repos: GitHub <img> SVG runs SMIL reliably, CSS keyframes do not.
 """
 import base64
 import io
@@ -69,21 +71,33 @@ def goku_frames():
     for i in range(1, 5):
         raw = open(os.path.join(ROOT, "assets", f"goku-{i}.webp"), "rb").read()
         uris.append("data:image/webp;base64," + base64.b64encode(raw).decode())
-    imgs = "".join(
-        f'<image class="gf gf{i}" href="{u}" x="0" y="0" width="190" height="227"/>'
-        for i, u in enumerate(uris))
-    return (f'<g class="goku-fly"><g class="goku-bob">{imgs}'
-            f'<ellipse cx="95" cy="222" rx="72" ry="10" fill="#f59e0b" opacity=".28" filter="url(#soft)"/>'
-            f'</g></g>')
+    imgs = ""
+    for i, u in enumerate(uris):
+        vals = ";".join("1" if j == i else "0" for j in range(4))
+        imgs += (f'<image href="{u}" x="0" y="0" width="190" height="227" opacity="0">'
+                 f'<animate attributeName="opacity" values="{vals}" keyTimes="0;0.25;0.5;0.75" '
+                 f'calcMode="discrete" dur="1.15s" repeatCount="indefinite"/></image>')
+    return ('<g><animateTransform attributeName="transform" type="translate" '
+            'values="-240 128;430 92;850 140;1260 96" keyTimes="0;0.45;0.75;1" '
+            'dur="17s" repeatCount="indefinite"/>'
+            '<g><animateTransform attributeName="transform" type="translate" '
+            'values="0 0;0 -18;0 0" dur="2.6s" repeatCount="indefinite"/>'
+            '<g><animateTransform attributeName="transform" type="rotate" '
+            'values="-2 95 150;2.5 95 150;-2 95 150" dur="2.6s" repeatCount="indefinite"/>'
+            f'{imgs}'
+            '<ellipse cx="95" cy="222" rx="72" ry="10" fill="#f59e0b" opacity=".28" filter="url(#soft)"/>'
+            '</g></g></g>')
 
 
 def build(weeks, total):
     w, h = 1200, 620
     rng = random.Random(7)
     sparkles = "".join(
-        f'<circle class="sp" cx="{rng.uniform(16, w-16):.0f}" cy="{rng.uniform(12, 300):.0f}" '
-        f'r="{rng.choice([1.4, 2, 2.6])}" fill="#fef3c7" '
-        f'style="animation-delay:{rng.uniform(0, 3):.2f}s"/>' for _ in range(30))
+        f'<circle cx="{rng.uniform(16, w-16):.0f}" cy="{rng.uniform(12, 300):.0f}" '
+        f'r="{rng.choice([1.6, 2.2, 3])}" fill="#fef3c7">'
+        f'<animate attributeName="opacity" values="0.1;1;0.1" '
+        f'dur="{rng.uniform(1.8, 3.4):.2f}s" begin="-{rng.uniform(0, 3):.2f}s" '
+        f'repeatCount="indefinite"/></circle>' for _ in range(34))
 
     # capsule houses row over the dark sea
     margin, gap = 40, 6
@@ -121,11 +135,12 @@ def build(weeks, total):
             wy = top + 30 + row * 26
             color = LEVEL_COLORS[min(entry["level"], 4)]
             glow = ' filter="url(#glow)"' if entry["level"] >= 3 else ""
-            flicker = (f' class="win" style="animation-delay:{(i * 7 + d) % 11 * 0.37:.2f}s"'
+            flicker = (f'<animate attributeName="opacity" values="1;0.65;0.95;0.75;1" '
+                       f'dur="4.6s" begin="-{(i * 7 + d) % 11 * 0.37:.2f}s" repeatCount="indefinite"/>'
                        if entry["level"] >= 1 else "")
             houses.append(
                 f'<rect x="{wx:.1f}" y="{wy:.1f}" width="{hw/2 - 10:.1f}" height="17" rx="3" '
-                f'fill="{color}"{glow}{flicker}><title>{entry["count"]} contributions</title></rect>')
+                f'fill="{color}"{glow}><title>{entry["count"]} contributions</title>{flicker}</rect>')
 
     legend_x = w - 330
     legend = "".join(
@@ -139,35 +154,6 @@ def build(weeks, total):
   @font-face {{ font-family: "KameSerif"; src: url(data:font/woff2;base64,{FONT_ITALIC}) format("woff2"); font-style: italic; }}
   text {{ font-family: "KameSans", sans-serif; }}
   .quote {{ font-family: "KameSerif", serif; font-style: italic; }}
-  @keyframes twinkle {{ 0%,100% {{ opacity:.15 }} 50% {{ opacity:1 }} }}
-  @keyframes shine {{ 0% {{ transform: translateX(-130%) skewX(-18deg) }} 55%,100% {{ transform: translateX(240%) skewX(-18deg) }} }}
-  .sp {{ animation: twinkle 3s ease-in-out infinite; }}
-  @keyframes kenburns {{ 0% {{ transform: scale(1.02) translate(0,0) }} 50% {{ transform: scale(1.09) translate(-14px,-8px) }} 100% {{ transform: scale(1.02) translate(0,0) }} }}
-  @keyframes drift {{ from {{ transform: translateX(-260px) }} to {{ transform: translateX(1460px) }} }}
-  @keyframes bob {{ 0%,100% {{ transform: translateY(0) }} 50% {{ transform: translateY(-16px) }} }}
-  @keyframes flicker {{ 0%,100% {{ opacity:1 }} 42% {{ opacity:.72 }} 58% {{ opacity:.95 }} 74% {{ opacity:.6 }} }}
-  @keyframes shoot {{ 0% {{ transform: translate(0,0); opacity:0 }} 4% {{ opacity:1 }} 14% {{ transform: translate(-420px,190px); opacity:0 }} 100% {{ transform: translate(-420px,190px); opacity:0 }} }}
-  @keyframes wave {{ from {{ transform: translateX(0) }} to {{ transform: translateX(-120px) }} }}
-  @keyframes halo {{ 0%,100% {{ opacity:.35; transform: scale(1) }} 50% {{ opacity:.6; transform: scale(1.12) }} }}
-  @keyframes titleglow {{ 0%,100% {{ filter: drop-shadow(0 0 6px #f9731688) }} 50% {{ filter: drop-shadow(0 0 18px #f97316cc) }} }}
-  .art {{ transform-origin: 600px 310px; animation: kenburns 26s ease-in-out infinite; }}
-  .cloud {{ animation: drift linear infinite; }}
-  .ball {{ animation: bob ease-in-out infinite; }}
-  .win {{ animation: flicker 4.6s ease-in-out infinite; }}
-  .shoot {{ animation: shoot 9s ease-in infinite; }}
-  .waves {{ animation: wave 7s linear infinite; }}
-  .halo {{ transform-origin: 1035px 105px; animation: halo 6s ease-in-out infinite; }}
-  .title {{ animation: titleglow 5s ease-in-out infinite; }}
-  @keyframes fly {{ 0% {{ transform: translate(-240px, 128px) }} 45% {{ transform: translate(430px, 92px) }} 75% {{ transform: translate(850px, 140px) }} 100% {{ transform: translate(1260px, 96px) }} }}
-  @keyframes gokubob {{ 0%,100% {{ transform: translateY(0) rotate(-2deg) }} 50% {{ transform: translateY(-18px) rotate(2.5deg) }} }}
-  @keyframes framecycle {{ 0%,24.9% {{ opacity:1 }} 25%,100% {{ opacity:0 }} }}
-  .goku-fly {{ animation: fly 17s linear infinite; }}
-  .goku-bob {{ transform-origin: 95px 150px; animation: gokubob 2.6s ease-in-out infinite; }}
-  .gf {{ opacity:0; animation: framecycle 1.15s steps(1) infinite; }}
-  .gf0 {{ animation-delay:0s }} .gf1 {{ animation-delay:.2875s }}
-  .gf2 {{ animation-delay:.575s }} .gf3 {{ animation-delay:.8625s }}
-  .shine {{ animation: shine 8s ease-in-out infinite; }}
-  @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
 </style>
 <defs>
   <clipPath id="clip"><rect width="{w}" height="{h}" rx="26"/></clipPath>
@@ -189,36 +175,47 @@ def build(weeks, total):
   </linearGradient>
 </defs>
 <g clip-path="url(#clip)">
-  <image class="art" href="{art_uri()}" x="-30" y="-20" width="{w+60}" height="{h+40}" preserveAspectRatio="xMidYMid slice"/>
-  <circle class="halo" cx="1035" cy="105" r="105" fill="url(#moonhalo)"/>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;-16 -8;0 0" dur="26s" repeatCount="indefinite"/>
+  <g><animateTransform attributeName="transform" type="scale" values="1.02;1.09;1.02" dur="26s" repeatCount="indefinite"/>
+  <image href="{art_uri()}" x="-30" y="-20" width="{w+60}" height="{h+40}" preserveAspectRatio="xMidYMid slice"/>
+  </g></g>
+  <circle cx="1035" cy="105" r="105" fill="url(#moonhalo)">
+    <animate attributeName="r" values="95;120;95" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;0.85;0.5" dur="6s" repeatCount="indefinite"/>
+  </circle>
   <g fill="#cbd5e1" opacity=".16" filter="url(#soft)">
-    <g class="cloud" style="animation-duration:75s"><ellipse cx="0" cy="120" rx="150" ry="26"/><ellipse cx="90" cy="102" rx="100" ry="22"/></g>
-    <g class="cloud" style="animation-duration:110s;animation-delay:-50s"><ellipse cx="0" cy="205" rx="190" ry="30"/><ellipse cx="120" cy="185" rx="110" ry="24"/></g>
-    <g class="cloud" style="animation-duration:58s;animation-delay:-22s" opacity=".7"><ellipse cx="0" cy="64" rx="110" ry="18"/></g>
+    <g><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="75s" repeatCount="indefinite"/><ellipse cx="0" cy="120" rx="150" ry="26"/><ellipse cx="90" cy="102" rx="100" ry="22"/></g>
+    <g><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="110s" begin="-50s" repeatCount="indefinite"/><ellipse cx="0" cy="205" rx="190" ry="30"/><ellipse cx="120" cy="185" rx="110" ry="24"/></g>
+    <g opacity=".7"><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="58s" begin="-22s" repeatCount="indefinite"/><ellipse cx="0" cy="64" rx="110" ry="18"/></g>
   </g>
-  <g class="shoot"><line x1="980" y1="60" x2="1060" y2="24" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><circle cx="980" cy="60" r="4" fill="#fff7ed" filter="url(#glow)"/></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.04;0.14;1" dur="9s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-420 190;-420 190" keyTimes="0;0.14;1" dur="9s" repeatCount="indefinite"/>
+    <line x1="980" y1="60" x2="1060" y2="24" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><circle cx="980" cy="60" r="4" fill="#fff7ed" filter="url(#glow)"/></g>
   <rect width="{w}" height="210" fill="url(#topfade)"/>
   {sparkles}
-  <text class="title" x="48" y="72" font-size="42" font-weight="700" letter-spacing="3" fill="#fff7ed">KAME ISLAND AFTER DARK</text>
+  <text x="48" y="72" font-size="42" font-weight="700" letter-spacing="3" fill="#f97316" filter="url(#soft)">KAME ISLAND AFTER DARK<animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite"/></text>
+  <text x="48" y="72" font-size="42" font-weight="700" letter-spacing="3" fill="#fff7ed">KAME ISLAND AFTER DARK</text>
   <rect x="50" y="88" width="120" height="4" rx="2" fill="#f97316"/>
   <text x="48" y="126" font-size="25" font-weight="700" fill="#fed7aa">{total} đóng góp · {WEEKS} tuần qua</text>
   {''.join(houses)}
   {goku_frames()}
-  <g class="waves" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".35">
+  <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".35">
+    <animateTransform attributeName="transform" type="translate" values="0 0;-120 0" dur="7s" repeatCount="indefinite"/>
     {''.join(f'<line x1="{x}" y1="{base_y + 16 + (x // 120) % 3 * 9}" x2="{x + 52}" y2="{base_y + 16 + (x // 120) % 3 * 9}"/>' for x in range(-40, w + 160, 120))}
   </g>
   <rect x="0" y="{base_y}" width="{w}" height="3" fill="#f97316" opacity=".55"/>
   <g filter="url(#glow)">
-    <g class="ball" style="animation-duration:4.2s"><circle cx="1128" cy="300" r="17" fill="url(#ballg)"/><text x="1128" y="306" text-anchor="middle" font-size="15" fill="#dc2626">★</text></g>
-    <g class="ball" style="animation-duration:5.4s;animation-delay:-2s"><circle cx="76" cy="330" r="13" fill="url(#ballg)"/><text x="76" y="335" text-anchor="middle" font-size="12" fill="#dc2626">★★</text></g>
-    <g class="ball" style="animation-duration:6.3s;animation-delay:-4s"><circle cx="1064" cy="392" r="11" fill="url(#ballg)"/><text x="1064" y="396" text-anchor="middle" font-size="10" fill="#dc2626">★★★</text></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="4.2s" repeatCount="indefinite"/><circle cx="1128" cy="300" r="17" fill="url(#ballg)"/><text x="1128" y="306" text-anchor="middle" font-size="15" fill="#dc2626">★</text></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="5.4s" begin="-2s" repeatCount="indefinite"/><circle cx="76" cy="330" r="13" fill="url(#ballg)"/><text x="76" y="335" text-anchor="middle" font-size="12" fill="#dc2626">★★</text></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="6.3s" begin="-4s" repeatCount="indefinite"/><circle cx="1064" cy="392" r="11" fill="url(#ballg)"/><text x="1064" y="396" text-anchor="middle" font-size="10" fill="#dc2626">★★★</text></g>
   </g>
   <text x="48" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Mỗi nhà một tuần · Mỗi ô cửa một ngày</text>
   <text x="{legend_x}" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Ít</text>
   {legend}
   <text x="{legend_x + 44 + 5 * 30 + 10}" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Nhiều</text>
   <text class="quote" x="{w/2}" y="592" text-anchor="middle" font-size="27" fill="#fdba74">Từng dòng code, từng ánh đèn. — @ryanowlops</text>
-  <rect class="shine" x="0" y="-40" width="{w*0.42:.0f}" height="{h+80}" fill="url(#sheen)"/>
+  <g><animateTransform attributeName="transform" type="translate" values="{-w*0.7:.0f} 0;{w*1.5:.0f} 0;{w*1.5:.0f} 0" keyTimes="0;0.45;1" dur="8s" repeatCount="indefinite"/>
+  <rect x="0" y="-40" width="{w*0.42:.0f}" height="{h+80}" fill="url(#sheen)" transform="skewX(-18)"/></g>
 </g>
 <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="25" fill="none" stroke="#ffffff38"/>
 </svg>
