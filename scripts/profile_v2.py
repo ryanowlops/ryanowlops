@@ -291,7 +291,7 @@ def allies():
 def radar(d):
     """Contribution grid as Dragon Radar; Goku eats lit days."""
     w, h = 1200, 470
-    gx, gy, cell, gap = 92, 190, 17, 3.4
+    gx, gy, cell, gap = 310, 190, 13, 3.2
     step = cell + gap
     today = date.today()
     start = today - timedelta(days=today.weekday() + 1) - timedelta(weeks=52)
@@ -345,116 +345,51 @@ def radar(d):
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
     goku = base64.b64encode(open(os.path.join(OUT, "goku-cloud.webp"), "rb").read()).decode()
-    # arcs: quadratic lift between waypoints (12 principles: arcs)
-    motion_path = f"M{points[0][0]:.0f} {points[0][1]:.0f}"
-    for (x1, y1), (x2, y2) in zip(points, points[1:]):
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - min(26, abs(x2 - x1) * 0.18 + 6)
+    # Goku stands at the head of the map; the beam travels through lit cells.
+    motion_path = f"M{points[1][0]:.0f} {points[1][1]:.0f}"
+    for (x1, y1), (x2, y2) in zip(points[1:], points[2:]):
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - min(22, abs(x2 - x1) * 0.16 + 5)
         motion_path += f" Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}"
-
-    def beam(scale):
-        """Kamehameha: charge small at the hands, then grow big and fire."""
-        hx, hy = 50 * scale, -6 * scale
-        parts = ""
-        for i in range(7):
-            dy = (i - 3) * 5
-            parts += (f'<circle cx="{hx}" cy="{hy + dy}" r="{3.2 - abs(i - 3) * 0.4:.1f}" fill="#bae6fd">'
-                      f'<animate attributeName="cx" values="{hx};{hx + 220}" dur="0.55s" '
-                      f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/>'
-                      f'<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.3;0.45;1" '
-                      f'dur="0.55s" begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/></circle>')
-        def layer(h, fill, op):
-            # height grows from a thread to full thickness after charging
-            hs = [h * f for f in (0.12, 0.12, 0.35, 1.0, 0.92, 1.0, 0.12)]
-            heights = ";".join(f"{v:.1f}" for v in hs)
-            ys = ";".join(f"{hy - v / 2:.1f}" for v in hs)
-            return (f'<rect x="{hx}" y="{hy - hs[0] / 2:.1f}" width="8" height="{hs[0]:.1f}" '
-                    f'rx="4" fill="{fill}" opacity="{op}">'
-                    f'<animate attributeName="width" values="8;8;60;232;205;218;8" '
-                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
-                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="height" values="{heights}" '
-                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
-                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y" values="{ys}" '
-                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
-                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/></rect>')
-        return (f'<g>'
-                # charging orb: small -> big -> burst
-                f'<circle cx="{hx}" cy="{hy}" r="3" fill="#7dd3fc" opacity=".7">'
-                f'<animate attributeName="r" values="3;3;9;17;12;15;3" '
-                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" '
-                f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.2 0 0.4 1;0.1 0.9 0.2 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values=".5;.6;.8;1;.85;.9;.5" '
-                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" dur="2.2s" repeatCount="indefinite"/></circle>'
-                f'<circle cx="{hx}" cy="{hy}" r="2" fill="#ffffff">'
-                f'<animate attributeName="r" values="2;2;5;9;7;8;2" '
-                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" dur="2.2s" repeatCount="indefinite"/></circle>'
-                + layer(26, "#38bdf8", ".45")
-                + layer(15, "#7dd3fc", ".85")
-                + layer(6, "#ffffff", "1")
-                + f'<ellipse cx="{hx + 8}" cy="{hy}" rx="6" ry="5" fill="#bae6fd" opacity=".9">'
-                  f'<animate attributeName="cx" values="{hx + 8};{hx + 8};{hx + 60};{hx + 232};{hx + 205};{hx + 218};{hx + 8}" '
-                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
-                  f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                  f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                  f'<animate attributeName="ry" values="2;2;6;16;14;15;2" '
-                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" dur="2.2s" repeatCount="indefinite"/>'
-                  f'<animate attributeName="rx" values="3;3;9;18;16;17;3" '
-                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" dur="2.2s" repeatCount="indefinite"/></ellipse>'
-                + parts + '</g>')
-
-    def flyer(begin, opacity, scale):
-        return (f'<g opacity="{opacity}">'
-                f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
-                f'calcMode="paced" path="{motion_path}"/>'
-                f'<g>'
-                f'<animateTransform attributeName="transform" type="translate" '
-                f'values="0 0;-7 2;3 -2;-9 1;0 0" keyTimes="0;0.14;0.2;0.3;1" '
-                f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
-                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                f'<animateTransform attributeName="transform" type="scale" additive="sum" '
-                f'values="1 1;0.94 1.07;1.09 0.93;0.97 1.04;1 1" keyTimes="0;0.14;0.2;0.34;1" '
-                f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
-                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
-                f'<animateTransform attributeName="transform" type="translate" additive="sum" '
-                f'values="0 0;0 -5;0 0" keyTimes="0;0.5;1" '
-                f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
-                f'dur="1.1s" repeatCount="indefinite"/>'
-                f'<image href="data:image/webp;base64,{goku}" x="{-56 * scale:.0f}" '
-                f'y="{-42 * scale:.0f}" width="{112 * scale:.0f}" height="{84 * scale:.0f}"/>'
-                + (beam(scale) if opacity == 1 else '')
-                + f'</g></g>')
-    # hit bursts: flash ring + sparks when the beam eats a cell (juice)
-    import math
-    for (wi, di), t in eat.items():
-        cx, cy = center(wi, di)
-        t0, t1 = t, min(0.995, t + 0.02)
-        body += (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="4" fill="none" stroke="#bae6fd" '
-                 f'stroke-width="2" opacity="0">'
-                 f'<animate attributeName="r" values="4;4;26" keyTimes="0;{t0:.4f};{t1:.4f}" '
-                 f'dur="{dur}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="opacity" values="0;0;0.9;0" '
-                 f'keyTimes="0;{t0:.4f};{t0 + 0.002:.4f};{t1:.4f}" dur="{dur}s" '
-                 f'repeatCount="indefinite"/></circle>')
-        for k in range(6):
-            ang = k * math.tau / 6 + wi
-            ex, ey = cx + 24 * math.cos(ang), cy + 24 * math.sin(ang)
-            body += (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="2.4" fill="#fde68a" opacity="0">'
-                     f'<animate attributeName="cx" values="{cx:.0f};{cx:.0f};{ex:.0f}" '
-                     f'keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
-                     f'<animate attributeName="cy" values="{cy:.0f};{cy:.0f};{ey:.0f}" '
-                     f'keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
-                     f'<animate attributeName="opacity" values="0;0;1;0" '
-                     f'keyTimes="0;{t0:.4f};{t0 + 0.002:.4f};{t1:.4f}" dur="{dur}s" '
-                     f'repeatCount="indefinite"/></circle>')
-    body += flyer(-dur + 0.42, 0.16, 0.9)
-    body += flyer(-dur + 0.28, 0.26, 0.95)
-    body += flyer(-dur + 0.14, 0.4, 1.0)
-    body += flyer(0, 1, 1.05)
+    hands_x, hands_y = 232, gy + 3 * step - 14
+    beam_path = f"M{hands_x} {hands_y} L{points[1][0]:.0f} {points[1][1]:.0f}" + motion_path[motion_path.index(" Q"):]
+    # approximate beam length for dash drawing
+    blen = sum(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+               for (x1, y1), (x2, y2) in zip([(hands_x, hands_y)] + points[1:], points[1:]))
+    for width, color, op in [(16, "#38bdf8", ".35"), (9, "#7dd3fc", ".8"), (4, "#ffffff", "1")]:
+        body += (f'<path d="{beam_path}" fill="none" stroke="{color}" stroke-width="{width}" '
+                 f'stroke-linecap="round" stroke-linejoin="round" opacity="{op}" '
+                 f'stroke-dasharray="{blen:.0f}" stroke-dashoffset="{blen:.0f}">'
+                 f'<animate attributeName="stroke-dashoffset" '
+                 f'values="{blen:.0f};{blen:.0f};0;0;{blen:.0f}" '
+                 f'keyTimes="0;0.06;0.88;0.96;1" '
+                 f'keySplines="0.4 0 0.6 1;0.25 0.1 0.25 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                 f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
+                 f'keyTimes="0;0.08;0.9;0.97;1" dur="{dur}s" repeatCount="indefinite"/></path>')
+    # beam head orb travelling the same path
+    body += (f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" '
+             f'keyTimes="0;0.06;0.1;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<animateMotion dur="{dur}s" repeatCount="indefinite" calcMode="paced" '
+             f'keyPoints="0;0;1;1" keyTimes="0;0.06;0.88;1" path="{beam_path}"/>'
+             f'<circle r="17" fill="#7dd3fc" opacity=".45">'
+             f'<animate attributeName="r" values="13;20;13" dur="0.6s" repeatCount="indefinite"/></circle>'
+             f'<circle r="9" fill="#bae6fd"/><circle r="4.5" fill="#ffffff"/></g>')
+    # Goku fixed at map head: charge orb small -> big at hands, recoil, bob
+    body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
+             f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+             f'values="0 0;0 -6;0 0" keyTimes="0;0.5;1" '
+             f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
+             f'dur="2.4s" repeatCount="indefinite"/>'
+             f'<image href="data:image/webp;base64,{goku}" x="-105" y="-82" width="210" height="164"/>'
+             f'</g>')
+    body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
+             f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
+             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values=".6;.7;.9;1;.9;.9;.6" '
+             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/></circle>'
+             f'<circle cx="{hands_x}" cy="{hands_y}" r="2" fill="#ffffff">'
+             f'<animate attributeName="r" values="2;2;6;10;8;9;2" '
+             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/></circle>')
     return svg(f"Dragon Radar · {d['total']} contributions", h, body)
 
 
