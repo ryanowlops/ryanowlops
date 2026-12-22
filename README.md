@@ -7,15 +7,19 @@
 </p>
 
 <p align="center">
+  <img src="assets/ch1.svg" alt="Chương 1 · Đứa bé rơi xuống Trái Đất" width="100%" />
+</p>
+
+<p align="center">
   <img src="assets/record.svg" alt="Kỷ lục 8 ngày, chuỗi 1 ngày" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/techniques.svg" alt="Kỹ thuật · TypeScript, Python, AI, Tauri, SQLite, GitHub Actions" width="100%" />
+  <img src="assets/ch2.svg" alt="Chương 2 · Đeo mai rùa của Quy Lão" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/summons.svg" alt="Đồng đội AI · Claude, Codex, Antigravity, Gemini" width="100%" />
+  <img src="assets/techniques.svg" alt="Kỹ thuật · TypeScript, Python, AI, Tauri, SQLite, GitHub Actions" width="100%" />
 </p>
 
 <p align="center">
@@ -33,5 +37,21 @@
 </p>
 
 <p align="center">
+  <img src="assets/ch3.svg" alt="Chương 3 · Khi cơn giận thành Super Saiyan" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/summons.svg" alt="Đồng đội AI · Claude, Codex, Antigravity, Gemini" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/ch4.svg" alt="Chương 4 · Ultra Instinct" width="100%" />
+</p>
+
+<p align="center">
   <a href="https://github.com/ryanowlops"><img src="assets/snake.svg" alt="Kame Island · 211 đóng góp 12 tháng" width="100%" /></a>
+</p>
+
+<p align="center">
+  <img src="assets/closing.svg" alt="Hành trình vẫn tiếp tục" width="100%" />
 </p>

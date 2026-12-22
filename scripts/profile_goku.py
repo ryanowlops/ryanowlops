@@ -385,6 +385,32 @@ def snake(d):
     return svg(f"Kame Island · {d['total_year']} đóng góp 12 tháng", h, body)
 
 
+
+def story_chapter(art_name, chapter_label, title, lines):
+    """Full-bleed chapter art, story text on a bottom gradient only."""
+    body = picture(art_name, 0, 0, 1200, 460)
+    body += box(0, 230, 1200, 230, "url(#fade)")
+    body += text(48, 322, chapter_label, 21, GOLD, SANS, weight=800, space=4)
+    body += text(46, 378, title, 52, PAPER, SERIF, weight=900, space=1)
+    y = 414
+    for line in lines:
+        body += text(48, y, line, 23, "#f3e5c8", SANS, weight=500)
+        y += 34
+    defs = ('<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#0d1117" stop-opacity="0"/>'
+            '<stop offset="1" stop-color="#0d1117" stop-opacity="0.92"/></linearGradient>')
+    return svg(title, 460, body, defs)
+
+
+def closing():
+    body = box(0, 0, 1200, 210, BLACK)
+    body += ball(600, 58, 26)
+    body += text(600, 138, "Hành trình vẫn tiếp tục — từng dòng code, từng ánh đèn.",
+                 27, PAPER, SERIF, "middle", 700)
+    body += text(600, 178, "github.com/" + USER + "   ·   t.me/" + USER,
+                 21, GOLD, SANS, "middle", 600, 1)
+    return svg("Hành trình vẫn tiếp tục", 210, body)
+
 def main():
     d = load_data()
     panels = {
@@ -394,6 +420,19 @@ def main():
         "techniques": techniques(),
         "summons": summons(),
         "snake": snake(d),
+        "ch1": story_chapter("kame", "CHƯƠNG 1 · KHỞI NGUỒN", "Đứa bé rơi xuống Trái Đất",
+                             ["Một phi thuyền nhỏ đáp xuống núi. Ông nội Gohan nhặt đứa bé có đuôi khỉ về nuôi,",
+                              "đặt tên là Son Goku. Còn anh — bắt đầu từ những dòng code đầu tiên, tò mò như đứa bé ấy."]),
+        "ch2": story_chapter("training", "CHƯƠNG 2 · TU LUYỆN", "Đeo mai rùa của Quy Lão",
+                             ["Không có đường tắt. Mỗi ngày đeo thêm một chút nặng, chạy thêm một vòng đảo.",
+                              "Kỹ thuật cũng vậy: học thật, test thật, sai thì sửa — sức mạnh đến từ kỷ luật."]),
+        "ch3": story_chapter("ssj", "CHƯƠNG 3 · BIẾN HÌNH", "Khi cơn giận thành Super Saiyan",
+                             ["Project khó, deadline dí, bug không chịu chết — đó là lúc tóc dựng vàng.",
+                              "Mỗi nhiệm vụ dưới đây là một trận đánh đã đi qua, bằng dữ liệu thật trên GitHub."]),
+        "ch4": story_chapter("ui", "CHƯƠNG 4 · BẢN NĂNG VÔ CỰC", "Ultra Instinct — bình tĩnh mà nhanh",
+                             ["Đỉnh cao không phải gồng sức, mà là để cơ chế đúng tự dẫn đường:",
+                              "kiểm chứng bằng máy, không tin lời nói suông. Đồng đội AI cũng phải qua cổng đó."]),
+        "closing": closing(),
     }
     cards = []
     for i, repo in enumerate(d["projects"]):
@@ -419,17 +458,22 @@ def main():
     markup += row(img("banner", "Son Goku trên đảo Kame · @ryanowlops"))
     markup += row(img("file", f"Warrior file · @{USER} · {d['total_year']} đóng góp",
                       link=f"https://t.me/{USER}"))
+    markup += row(img("ch1", "Chương 1 · Đứa bé rơi xuống Trái Đất"))
     markup += row(img("record", f"Kỷ lục {d['longest']} ngày, chuỗi {d['streak']} ngày"))
+    markup += row(img("ch2", "Chương 2 · Đeo mai rùa của Quy Lão"))
     markup += row(img("techniques", "Kỹ thuật · TypeScript, Python, AI, Tauri, SQLite, GitHub Actions"))
-    markup += row(img("summons", "Đồng đội AI · Claude, Codex, Antigravity, Gemini"))
     first = d["projects"][0]
     markup += row(img("board", "Bảng nhiệm vụ · " + first["name"], link=first["html_url"]))
     tags = [img(name, f"{r['name']} · {r['language'] or 'Code'} · {r['_commits']} commits",
                 49, r["html_url"]) for name, r in cards]
     for i in range(0, len(tags), 2):
         markup += row(*tags[i:i + 2])
+    markup += row(img("ch3", "Chương 3 · Khi cơn giận thành Super Saiyan"))
+    markup += row(img("summons", "Đồng đội AI · Claude, Codex, Antigravity, Gemini"))
+    markup += row(img("ch4", "Chương 4 · Ultra Instinct"))
     markup += row(img("snake", f"Kame Island · {d['total_year']} đóng góp 12 tháng",
                       link=f"https://github.com/{USER}"))
+    markup += row(img("closing", "Hành trình vẫn tiếp tục"))
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write("\n".join(markup))
     print(f"{d['total_year']} contributions / {[r['name'] for r in d['projects']]}")
 
