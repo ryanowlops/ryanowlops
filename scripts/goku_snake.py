@@ -77,9 +77,18 @@ def build(weeks, total):
             if (wi, di) in eat_time:
                 t = eat_time[(wi, di)]
                 t0 = max(0.0, t - 0.004)
+                tp = min(0.99, t + 0.012)
                 anim = (f'<animate attributeName="opacity" '
                         f'values="1;1;0.12;0.12;1" keyTimes="0;{t0:.4f};{t:.4f};0.985;1" '
-                        f'dur="{DUR}s" repeatCount="indefinite"/>')
+                        f'dur="{DUR}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="width" values="{cell};{cell};{cell+9};{cell}" '
+                        f'keyTimes="0;{t0:.4f};{t:.4f};{tp:.4f}" dur="{DUR}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="height" values="{cell};{cell};{cell+9};{cell}" '
+                        f'keyTimes="0;{t0:.4f};{t:.4f};{tp:.4f}" dur="{DUR}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="x" values="{x:.1f};{x:.1f};{x-4.5:.1f};{x:.1f}" '
+                        f'keyTimes="0;{t0:.4f};{t:.4f};{tp:.4f}" dur="{DUR}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="y" values="{y:.1f};{y:.1f};{y-4.5:.1f};{y:.1f}" '
+                        f'keyTimes="0;{t0:.4f};{t:.4f};{tp:.4f}" dur="{DUR}s" repeatCount="indefinite"/>')
             cells.append(
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4" '
                 f'fill="{color}"><title>{day.isoformat()}: {entry["count"]} contributions</title>'
@@ -115,9 +124,18 @@ def build(weeks, total):
   <text x="{w - 308}" y="{h - 38}" font-size="16" fill="#8b949e">Less</text>
   {legend}
   <text x="{w - 112}" y="{h - 38}" font-size="16" fill="#8b949e">More</text>
+  <rect x="48" y="{h - 24}" width="{w - 96}" height="5" rx="2.5" fill="#21262d"/>
+  <rect x="48" y="{h - 24}" width="0" height="5" rx="2.5" fill="#f59e0b">
+    <animate attributeName="width" values="0;{w - 96}" dur="{DUR}s" repeatCount="indefinite"/>
+  </rect>
+  {''.join(f'<g opacity="{op}"><animateTransform attributeName="transform" type="translate" values="{{path_values}}" keyTimes="{{key_times}}" dur="{{DUR}}s" begin="-{{DUR - delay:.2f}}s" repeatCount="indefinite"/><image href="{{goku_uri()}}" x="{(68-68*sc)/2:.0f}" y="{(81-81*sc)/2:.0f}" width="{68*sc:.0f}" height="{81*sc:.0f}"/></g>' for delay, op, sc in [(0.16,0.34,0.92),(0.32,0.24,0.84),(0.48,0.16,0.76),(0.64,0.10,0.68)])}
   <g>
     <animateTransform attributeName="transform" type="translate"
       values="{path_values}" keyTimes="{key_times}" dur="{DUR}s" repeatCount="indefinite"/>
+    <circle cx="34" cy="42" r="40" fill="#f59e0b" opacity="0.20">
+      <animate attributeName="r" values="34;46;34" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.14;0.30;0.14" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
     <image href="{goku_uri()}" x="0" y="0" width="68" height="81"/>
   </g>
 </g>

@@ -182,6 +182,10 @@ def build(weeks, total):
   <rect x="50" y="88" width="120" height="4" rx="2" fill="#f97316"/>
   <text x="48" y="126" font-size="25" font-weight="700" fill="#fed7aa">{total} đóng góp · {WEEKS} tuần qua</text>
   {''.join(houses)}
+  <g opacity="0.16" filter="url(#soft)" transform="translate(0 {2 * base_y + 14}) scale(1 -0.32)">
+    <animate attributeName="opacity" values="0.10;0.20;0.10" dur="5s" repeatCount="indefinite"/>
+    {''.join(houses)}
+  </g>
   {goku_frames()}
   <rect x="0" y="{base_y}" width="{w}" height="3" fill="#f97316" opacity=".55"/>
   <text x="48" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Mỗi nhà một tuần · Mỗi ô cửa một ngày</text>
