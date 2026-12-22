@@ -224,6 +224,51 @@ def episodes(d):
     return svg("Nhiệm vụ đã qua", 600, body)
 
 
+CAPSULE_COLORS = ["#ff6b1a", "#38bdf8", "#a78bfa", "#34d399", "#f472b6"]
+
+
+def capsule(repo, i):
+    """One Capsule Corp capsule per project, individually linkable."""
+    color = CAPSULE_COLORS[i % len(CAPSULE_COLORS)]
+    w, h = 580, 230
+    body = box(0, 0, w, h, BG)
+    # capsule body: top colored half, bottom cream half, metal band
+    cx, cy, cw, ch = 150, 108, 210, 92
+    body += (f'<g><animateTransform attributeName="transform" type="translate" '
+             f'values="0 0;0 -7;0 0" dur="4s" begin="-{i * 0.8:.1f}s" repeatCount="indefinite"/>')
+    body += (f'<defs><clipPath id="cap"><rect x="{cx - cw/2}" y="{cy - ch/2}" '
+             f'width="{cw}" height="{ch}" rx="{ch/2}"/></clipPath></defs>')
+    body += (f'<g clip-path="url(#cap)">'
+             f'<rect x="{cx - cw/2}" y="{cy - ch/2}" width="{cw}" height="{ch/2}" fill="{color}"/>'
+             f'<rect x="{cx - cw/2}" y="{cy}" width="{cw}" height="{ch/2}" fill="#f5efe0"/>'
+             f'<rect x="{cx - 14}" y="{cy - ch/2}" width="28" height="{ch}" fill="#1f2937"/>'
+             f'<ellipse cx="{cx - 52}" cy="{cy - 24}" rx="42" ry="12" fill="#ffffff" opacity=".35"/>'
+             f'</g>')
+    body += (f'<rect x="{cx - cw/2}" y="{cy - ch/2}" width="{cw}" height="{ch}" rx="{ch/2}" '
+             f'fill="none" stroke="#00000055" stroke-width="2"/>')
+    body += text(cx, cy + 38, f"No.{i + 1:02d}", 24, "#1f2937", SERIF, "middle", 900)
+    body += "</g>"
+    name = repo["name"] if len(repo["name"]) <= 20 else repo["name"][:18] + "…"
+    body += text(290, 84, name, 38, CREAM, SERIF, weight=900)
+    desc = (repo["description"] or "Bấm để mở viên nang xem mã nguồn.").strip()
+    if len(desc) > 44:
+        desc = desc[:42].rstrip() + "…"
+    body += text(292, 122, desc, 19, MUTED, SANS, weight=500)
+    lang = repo["language"] or "Code"
+    body += text(292, 162, f"{lang} · {repo['_commits']} commits · ★ {repo['stargazers_count']}",
+                 19, GOLD, SANS, weight=700)
+    body += text(292, 196, repo["full_name"], 17, MUTED, SANS, weight=500)
+    return svg(f"Capsule No.{i + 1:02d} · {repo['name']}", h, body, w=w)
+
+
+def capsules_header():
+    body = box(0, 0, 1200, 150, BG)
+    body += text(64, 84, "CAPSULE CORP", 19, GOLD, SANS, weight=800, space=4)
+    body += text(1136, 84, "BẤM VIÊN NANG ĐỂ MỞ REPO", 19, MUTED, SANS, "end", 800, 2)
+    body += line(64, 108, 1136, 108)
+    return svg("Capsule Corp", 150, body)
+
+
 def allies():
     body = box(0, 0, 1200, 460, BG)
     body += text(64, 84, "ĐỒNG ĐỘI", 19, GOLD, SANS, weight=800, space=4)
@@ -316,7 +361,8 @@ def main():
         "cover": cover(d),
         "stats": stats(d),
         "techniques": techniques(),
-        "episodes": episodes(d),
+        "capsules": capsules_header(),
+        **{f"capsule-{i + 1}": capsule(r, i) for i, r in enumerate(d["projects"])},
         "allies": allies(),
         "radar": radar(d),
         "closing": closing(),
@@ -331,12 +377,23 @@ def main():
     order = [("cover", "SON GOKU — @" + USER, ""),
              ("stats", "Sức mạnh hiện tại", ""),
              ("techniques", "Kỹ thuật", ""),
-             ("episodes", "Nhiệm vụ đã qua — dữ liệu thật", d["projects"][0]["html_url"]),
+             ("capsules", "Capsule Corp — bấm viên nang để mở repo", ""),
              ("allies", "Đồng đội AI", ""),
              ("radar", "Radar Ngọc Rồng — đóng góp 12 tháng", f"https://github.com/{USER}"),
              ("closing", "Hành trình vẫn tiếp tục", f"https://t.me/{USER}")]
     markup = []
     for name, alt, link in order:
+        if name == "capsules":
+            tag = f'<img src="assets/capsules.svg" alt="{escape(alt)}" width="100%" />'
+            markup += ['<p align="center">', "  " + tag, "</p>", ""]
+            tags = []
+            for i, r in enumerate(d["projects"]):
+                t = (f'<a href="{r["html_url"]}"><img src="assets/capsule-{i + 1}.svg" '
+                     f'alt="Capsule No.{i + 1:02d} · {escape(r["name"])}" width="49%" /></a>')
+                tags.append(t)
+            for j in range(0, len(tags), 2):
+                markup += ['<p align="center">', *("  " + t for t in tags[j:j + 2]), "</p>", ""]
+            continue
         tag = f'<img src="assets/{name}.svg" alt="{escape(alt)}" width="100%" />'
         if link:
             tag = f'<a href="{link}">{tag}</a>'

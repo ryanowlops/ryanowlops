@@ -11,7 +11,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TheOwlOps/Rogue"><img src="assets/episodes.svg" alt="Nhiệm vụ đã qua — dữ liệu thật" width="100%" /></a>
+  <img src="assets/capsules.svg" alt="Capsule Corp — bấm viên nang để mở repo" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/TheOwlOps/Rogue"><img src="assets/capsule-1.svg" alt="Capsule No.01 · Rogue" width="49%" /></a>
+  <a href="https://github.com/ryanowlops/vemotnha"><img src="assets/capsule-2.svg" alt="Capsule No.02 · vemotnha" width="49%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/TheOwlOps/BoomMarketplace"><img src="assets/capsule-3.svg" alt="Capsule No.03 · BoomMarketplace" width="49%" /></a>
+  <a href="https://github.com/ryanowlops/web-hrm-ai"><img src="assets/capsule-4.svg" alt="Capsule No.04 · web-hrm-ai" width="49%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ryanowlops/NoticationBank"><img src="assets/capsule-5.svg" alt="Capsule No.05 · NoticationBank" width="49%" /></a>
 </p>
 
 <p align="center">
