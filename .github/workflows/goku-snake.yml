@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Regenerate profile panels from real GitHub data
-        run: python3 scripts/profile_goku.py
+        run: python3 scripts/profile_v2.py
         env:
           GITHUB_USER: ${{ github.repository_owner }}
       - name: Commit if changed
