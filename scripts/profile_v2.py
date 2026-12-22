@@ -179,15 +179,15 @@ def stats(d):
 
 
 def techniques():
-    rows = [("TypeScript · React", "Hỏa độn — giao diện sống động"),
-            ("Python · Flask", "Thủy độn — backend mềm mà sâu"),
-            ("AI · LLM · MCP", "Lôi độn — sức mạnh đồng đội máy"),
-            ("Tauri · Desktop", "Phong độn — nhẹ, nhanh, native"),
-            ("SQLite · Docker", "Thổ độn — nền móng vững"),
-            ("GitHub Actions", "Đồng thuật — tự động hóa mọi thứ")]
+    rows = [("TypeScript · React", "giao diện web & desktop"),
+            ("Python · Flask", "backend & tự động hóa"),
+            ("AI · LLM · MCP", "agent, tool, kiểm chứng"),
+            ("Tauri · Desktop", "app native nhẹ, nhanh"),
+            ("SQLite · Docker", "dữ liệu & đóng gói"),
+            ("GitHub Actions", "CI/CD, tự động cập nhật")]
     body = box(0, 0, 1200, 560, BG)
     body += text(64, 84, "KỸ THUẬT", 19, GOLD, SANS, weight=800, space=4)
-    body += text(1136, 84, "JUTSU", 19, MUTED, SANS, "end", 800, 4)
+    body += text(1136, 84, "STACK", 19, MUTED, SANS, "end", 800, 4)
     body += line(64, 108, 1136, 108)
     y = 168
     for i, (tech, desc) in enumerate(rows):
