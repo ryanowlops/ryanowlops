@@ -348,28 +348,33 @@ def radar(d):
     motion_path = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in points)
 
     def beam(scale):
-        """Kamehameha shooting OUT of the hands: extends, recoils, particles."""
-        hx, hy = 34 * scale, -16 * scale
+        """Kamehameha shooting OUT of the hands (hands at sprite right edge)."""
+        hx, hy = 50 * scale, -6 * scale
         parts = ""
         for i in range(7):
             dy = (i - 3) * 5
             parts += (f'<circle cx="{hx}" cy="{hy + dy}" r="{3.2 - abs(i - 3) * 0.4:.1f}" fill="#bae6fd">'
-                      f'<animate attributeName="cx" values="{hx};{hx + 210}" dur="0.55s" '
+                      f'<animate attributeName="cx" values="{hx};{hx + 220}" dur="0.55s" '
                       f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/>'
                       f'<animate attributeName="opacity" values="1;0" dur="0.55s" '
                       f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/></circle>')
+        def layer(y, h, fill, op):
+            return (f'<rect x="{hx}" y="{hy + y}" width="30" height="{h}" rx="{h / 2}" '
+                    f'fill="{fill}" opacity="{op}">'
+                    f'<animate attributeName="width" values="30;215;198;215;30" '
+                    f'keyTimes="0;0.18;0.5;0.82;1" dur="1.8s" repeatCount="indefinite"/></rect>')
         return (f'<g>'
-                f'<ellipse cx="{hx}" cy="{hy}" rx="16" ry="13" fill="#7dd3fc" opacity=".55">'
-                f'<animate attributeName="rx" values="11;19;11" dur="0.5s" repeatCount="indefinite"/></ellipse>'
-                f'<g transform="translate({hx} {hy})">'
-                f'<animateTransform attributeName="transform" type="scale" '
-                f'values="0.15 0.7;1 1;0.92 0.94;1 1;0.15 0.7" keyTimes="0;0.18;0.5;0.82;1" '
-                f'dur="1.8s" repeatCount="indefinite" additive="sum"/>'
-                f'<rect x="0" y="-11" width="205" height="22" rx="11" fill="#38bdf8" opacity=".45"/>'
-                f'<rect x="0" y="-6" width="205" height="12" rx="6" fill="#7dd3fc" opacity=".85"/>'
-                f'<rect x="0" y="-2.5" width="205" height="5" rx="2.5" fill="#ffffff"/>'
-                f'<ellipse cx="205" cy="0" rx="17" ry="15" fill="#bae6fd" opacity=".8"/>'
-                f'</g>{parts}</g>')
+                f'<ellipse cx="{hx}" cy="{hy}" rx="15" ry="12" fill="#7dd3fc" opacity=".6">'
+                f'<animate attributeName="rx" values="10;18;10" dur="0.5s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values=".35;.75;.35" dur="0.5s" repeatCount="indefinite"/>'
+                f'</ellipse>'
+                + layer(-11, 22, "#38bdf8", ".45")
+                + layer(-6, 12, "#7dd3fc", ".85")
+                + layer(-2.5, 5, "#ffffff", "1")
+                + f'<ellipse cx="{hx + 30}" cy="{hy}" rx="16" ry="14" fill="#bae6fd" opacity=".85">'
+                  f'<animate attributeName="cx" values="{hx + 30};{hx + 215};{hx + 198};{hx + 215};{hx + 30}" '
+                  f'keyTimes="0;0.18;0.5;0.82;1" dur="1.8s" repeatCount="indefinite"/></ellipse>'
+                + parts + '</g>')
 
     def flyer(begin, opacity, scale):
         return (f'<g opacity="{opacity}">'
