@@ -126,6 +126,29 @@ def cover(d):
                    f'values="0;360;720" dur="{7 + i % 3}s" begin="-{i}s" repeatCount="indefinite"/>'
                    f'{leaf}</g></g>')
     body = picture("kame", 0, 0, 1200, 640) + box(0, 320, 1200, 320, "url(#fade)") + stars + leaves
+    # 3D moon overlay on the painted moon: sphere shading, craters, glow
+    craters = "".join(
+        f'<circle cx="{cx}" cy="{cy}" r="{cr}" fill="#78716c" opacity=".18"/>'
+        f'<circle cx="{cx - 2}" cy="{cy - 2}" r="{cr}" fill="none" stroke="#e7e5e4" '
+        f'stroke-width="1.6" opacity=".55"/>'
+        for cx, cy, cr in [(1005, 84, 15), (1055, 114, 20), (1025, 159, 12),
+                           (1080, 69, 10), (975, 134, 9), (1115, 124, 14),
+                           (935, 94, 11), (965, 179, 8), (1145, 79, 9)])
+    body += (
+        f'<circle cx="1038" cy="122" r="122" fill="#fef3c7" opacity=".16">'
+        f'<animate attributeName="r" values="114;130;114" dur="5s" repeatCount="indefinite"/></circle>'
+        f'<circle cx="1038" cy="122" r="96" fill="url(#moon3d)" opacity=".38"/>'
+        f'<clipPath id="moonclip"><circle cx="1038" cy="122" r="96"/></clipPath>'
+        f'<g clip-path="url(#moonclip)"><g>'
+        f'<animateTransform attributeName="transform" type="translate" '
+        f'values="0 0;-26 0;0 0" keyTimes="0;0.5;1" '
+        f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
+        f'dur="18s" repeatCount="indefinite"/>{craters}</g>'
+        f'<rect x="942" y="26" width="192" height="192" fill="url(#moonshade)"/></g>'
+        f'<ellipse cx="992" cy="72" rx="34" ry="18" fill="#fff" opacity=".28" '
+        f'transform="rotate(-30 992 72)"/>'
+        f'<circle cx="1038" cy="122" r="96" fill="none" stroke="#fef9c3" '
+        f'stroke-width="1.6" opacity=".65"/>')
     body += text(64, 92, "ISSUE 01 · WARRIOR MAGAZINE", 19, GOLD, SANS, weight=800, space=5)
     body += text(60, 512, "SON", 150, CREAM, SERIF, weight=900, space=2)
     body += text(60, 612, "GOKU", 150, ORANGE, SERIF, weight=900, space=2)
@@ -135,7 +158,14 @@ def cover(d):
     body += text(1136, 92, f"{d['total']} contributions · 12 months", 20, CREAM, SANS, "end", 700)
     defs = ('<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="#0a0a0f" stop-opacity="0"/>'
-            '<stop offset="1" stop-color="#0a0a0f" stop-opacity="0.97"/></linearGradient>')
+            '<stop offset="1" stop-color="#0a0a0f" stop-opacity="0.97"/></linearGradient>'
+            '<radialGradient id="moon3d" cx="34%" cy="28%" r="80%">'
+            '<stop offset="0%" stop-color="#fffbeb"/><stop offset="42%" stop-color="#fde68a"/>'
+            '<stop offset="74%" stop-color="#cfc4a8"/><stop offset="100%" stop-color="#7d7460"/>'
+            '</radialGradient>'
+            '<radialGradient id="moonshade" cx="32%" cy="26%" r="84%">'
+            '<stop offset="52%" stop-color="#000" stop-opacity="0"/>'
+            '<stop offset="100%" stop-color="#292524" stop-opacity=".6"/></radialGradient>')
     return svg("SON GOKU — @" + USER, 640, body, defs)
 
 
