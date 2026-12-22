@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/record.svg" alt="Kỷ lục luyện tập — 208 đóng góp 12 tháng, chuỗi dài nhất 8 ngày, hoạt động 4/30 ngày" width="100%" />
+  <img src="assets/goku-snake.svg" alt="Goku ăn đóng góp thật — lưới đóng góp 1 năm, cập nhật hằng ngày" width="100%" />
 </p>
 
 <p align="center">

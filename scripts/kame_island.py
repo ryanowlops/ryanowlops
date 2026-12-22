@@ -92,7 +92,7 @@ def goku_frames():
 def build(weeks, total):
     w, h = 1200, 620
     rng = random.Random(7)
-    sparkles = "".join(
+    sparkles = "" or "".join(
         f'<circle cx="{rng.uniform(16, w-16):.0f}" cy="{rng.uniform(12, 300):.0f}" '
         f'r="{rng.choice([1.6, 2.2, 3])}" fill="#fef3c7">'
         f'<animate attributeName="opacity" values="0.1;1;0.1" '
@@ -175,47 +175,20 @@ def build(weeks, total):
   </linearGradient>
 </defs>
 <g clip-path="url(#clip)">
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;-16 -8;0 0" dur="26s" repeatCount="indefinite"/>
-  <g><animateTransform attributeName="transform" type="scale" values="1.02;1.09;1.02" dur="26s" repeatCount="indefinite"/>
-  <image href="{art_uri()}" x="-30" y="-20" width="{w+60}" height="{h+40}" preserveAspectRatio="xMidYMid slice"/>
-  </g></g>
-  <circle cx="1035" cy="105" r="105" fill="url(#moonhalo)">
-    <animate attributeName="r" values="95;120;95" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.5;0.85;0.5" dur="6s" repeatCount="indefinite"/>
-  </circle>
-  <g fill="#cbd5e1" opacity=".16" filter="url(#soft)">
-    <g><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="75s" repeatCount="indefinite"/><ellipse cx="0" cy="120" rx="150" ry="26"/><ellipse cx="90" cy="102" rx="100" ry="22"/></g>
-    <g><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="110s" begin="-50s" repeatCount="indefinite"/><ellipse cx="0" cy="205" rx="190" ry="30"/><ellipse cx="120" cy="185" rx="110" ry="24"/></g>
-    <g opacity=".7"><animateTransform attributeName="transform" type="translate" values="-260 0;1460 0" dur="58s" begin="-22s" repeatCount="indefinite"/><ellipse cx="0" cy="64" rx="110" ry="18"/></g>
-  </g>
-  <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.04;0.14;1" dur="9s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="translate" values="0 0;-420 190;-420 190" keyTimes="0;0.14;1" dur="9s" repeatCount="indefinite"/>
-    <line x1="980" y1="60" x2="1060" y2="24" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><circle cx="980" cy="60" r="4" fill="#fff7ed" filter="url(#glow)"/></g>
+  <image href="{art_uri()}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
   <rect width="{w}" height="210" fill="url(#topfade)"/>
   {sparkles}
-  <text x="48" y="72" font-size="42" font-weight="700" letter-spacing="3" fill="#f97316" filter="url(#soft)">KAME ISLAND AFTER DARK<animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite"/></text>
   <text x="48" y="72" font-size="42" font-weight="700" letter-spacing="3" fill="#fff7ed">KAME ISLAND AFTER DARK</text>
   <rect x="50" y="88" width="120" height="4" rx="2" fill="#f97316"/>
   <text x="48" y="126" font-size="25" font-weight="700" fill="#fed7aa">{total} đóng góp · {WEEKS} tuần qua</text>
   {''.join(houses)}
   {goku_frames()}
-  <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".35">
-    <animateTransform attributeName="transform" type="translate" values="0 0;-120 0" dur="7s" repeatCount="indefinite"/>
-    {''.join(f'<line x1="{x}" y1="{base_y + 16 + (x // 120) % 3 * 9}" x2="{x + 52}" y2="{base_y + 16 + (x // 120) % 3 * 9}"/>' for x in range(-40, w + 160, 120))}
-  </g>
   <rect x="0" y="{base_y}" width="{w}" height="3" fill="#f97316" opacity=".55"/>
-  <g filter="url(#glow)">
-    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="4.2s" repeatCount="indefinite"/><circle cx="1128" cy="300" r="17" fill="url(#ballg)"/><text x="1128" y="306" text-anchor="middle" font-size="15" fill="#dc2626">★</text></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="5.4s" begin="-2s" repeatCount="indefinite"/><circle cx="76" cy="330" r="13" fill="url(#ballg)"/><text x="76" y="335" text-anchor="middle" font-size="12" fill="#dc2626">★★</text></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="6.3s" begin="-4s" repeatCount="indefinite"/><circle cx="1064" cy="392" r="11" fill="url(#ballg)"/><text x="1064" y="396" text-anchor="middle" font-size="10" fill="#dc2626">★★★</text></g>
-  </g>
   <text x="48" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Mỗi nhà một tuần · Mỗi ô cửa một ngày</text>
   <text x="{legend_x}" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Ít</text>
   {legend}
   <text x="{legend_x + 44 + 5 * 30 + 10}" y="542" font-size="20" font-weight="700" fill="#e2e8f0">Nhiều</text>
   <text class="quote" x="{w/2}" y="592" text-anchor="middle" font-size="27" fill="#fdba74">Từng dòng code, từng ánh đèn. — @ryanowlops</text>
-  <g><animateTransform attributeName="transform" type="translate" values="{-w*0.7:.0f} 0;{w*1.5:.0f} 0;{w*1.5:.0f} 0" keyTimes="0;0.45;1" dur="8s" repeatCount="indefinite"/>
-  <rect x="0" y="-40" width="{w*0.42:.0f}" height="{h+80}" fill="url(#sheen)" transform="skewX(-18)"/></g>
 </g>
 <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="25" fill="none" stroke="#ffffff38"/>
 </svg>
