@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=smooth1" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=aura2" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
 </p>
 
 <p align="center">

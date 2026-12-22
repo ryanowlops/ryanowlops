@@ -423,14 +423,30 @@ def radar(d):
     body += orb(0, 1, 1.0)
     # Goku at map head: game-engine 6-frame sprite animation, uneven timing
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
-             f'<ellipse cx="0" cy="-6" rx="92" ry="112" fill="#f59e0b" opacity="0">'
-             f'<animate attributeName="opacity" values="0;0;.22;.3;.22;0" '
-             f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<animate attributeName="ry" values="92;112;96;112;92" dur="0.8s" '
-             f'repeatCount="indefinite"/></ellipse>'
-             f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
-             f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
-             f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
+             # Spine-style aura: layered flame tongues morphing, not ellipses
+             + "".join(
+                 f'<path fill="{color}" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;0;{op};{op};0" '
+                 f'keyTimes="0;0.02;0.06;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="d" dur="{spd}s" begin="-{off}s" '
+                 f'repeatCount="indefinite" calcMode="spline" '
+                 f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" values="{d1};{d2};{d1}"/></path>'
+                 for color, op, spd, off, d1, d2 in [
+                     ("#1d4ed8", ".5", "1.15", "0",
+                      "M0 -128 C34 -84 78 -60 84 -6 C88 44 58 82 22 96 L-22 96 C-58 82 -88 44 -84 -6 C-78 -60 -34 -84 0 -128 Z",
+                      "M6 -140 C26 -88 88 -52 80 2 C74 52 50 86 16 98 L-28 94 C-64 78 -80 38 -88 -12 C-82 -66 -28 -92 6 -140 Z"),
+                     ("#38bdf8", ".55", "0.95", "0.3",
+                      "M0 -108 C28 -70 64 -46 68 0 C72 40 46 70 16 82 L-18 82 C-48 68 -70 36 -66 -8 C-62 -52 -26 -74 0 -108 Z",
+                      "M-5 -118 C22 -74 72 -40 64 6 C58 46 40 74 10 84 L-24 80 C-54 64 -64 30 -72 -14 C-66 -58 -24 -80 -5 -118 Z"),
+                     ("#bae6fd", ".45", "0.8", "0.55",
+                      "M0 -86 C22 -54 50 -34 52 4 C54 34 34 56 10 66 L-14 66 C-38 54 -52 28 -50 -6 C-46 -42 -20 -60 0 -86 Z",
+                      "M4 -94 C18 -58 56 -28 48 8 C44 38 28 58 6 68 L-18 64 C-42 50 -48 22 -54 -10 C-50 -46 -16 -64 4 -94 Z"),
+                 ])
+             # breathing idle (Spine): chest rises, weight shifts, feet planted
+             + f'<g><animateTransform attributeName="transform" type="translate" additive="sum" '
+             + f'values="0 0;1.5 -3;0 0;-1.5 -2;0 0" keyTimes="0;0.25;0.5;0.75;1" '
+             + f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1;0.37 0 0.63 1;0.37 0 0.63 1" '
+             + f'calcMode="spline" dur="3.2s" repeatCount="indefinite"/>'
              + "".join(
                  f'<g><animateTransform attributeName="transform" type="translate" '
                  f'values="{tx}" keyTimes="{kt}" calcMode="spline" '
@@ -450,7 +466,7 @@ def radar(d):
                      ("18 -4;8 1;12 -2;8 1;12 -2;8 1", "0;0.1;0.3;0.5;0.7;0.9", "0;0;1;1;0;0", "0;0.067;0.073;0.897;0.903;1"),  # firing strain
                      ("8 1;2 4;0 0", "0;0.94;1", "0;0;1;1;0;0", "0;0.897;0.903;0.965;0.975;1"),          # recover
                  ]))
-             + f'</g>')
+             + f'</g></g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
              f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
              f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
