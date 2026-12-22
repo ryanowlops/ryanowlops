@@ -1,4 +1,4 @@
-name: Goku Snake contributions
+name: Goku profile
 
 on:
   schedule:
@@ -17,18 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Regenerate Goku Snake panel
-        run: python3 scripts/goku_snake.py
+      - name: Regenerate profile panels from real GitHub data
+        run: python3 scripts/profile_goku.py
         env:
           GITHUB_USER: ${{ github.repository_owner }}
       - name: Commit if changed
         run: |
-          if git diff --quiet assets/goku-snake.svg; then
-            echo "No contribution changes."
+          if git diff --quiet; then
+            echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/goku-snake.svg
-          git commit -m "Update Goku Snake contributions"
+          git add -A
+          git commit -m "Update Goku profile panels"
           git push
