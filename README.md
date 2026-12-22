@@ -29,6 +29,3 @@
   <img src="assets/summons.svg" alt="Đồng đội AI — Claude, Codex, Antigravity, Gemini, luôn kiểm chứng bằng test" width="49%" />
 </p>
 
-<p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/kame-island.svg" alt="Kame Island After Dark — mỗi nhà một tuần, mỗi ô cửa một ngày, cập nhật hằng ngày" width="100%" /></a>
-</p>

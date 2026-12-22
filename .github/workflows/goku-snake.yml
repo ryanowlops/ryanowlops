@@ -1,4 +1,4 @@
-name: Kame Island contributions
+name: Goku Snake contributions
 
 on:
   schedule:
@@ -17,21 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
-      - name: Regenerate Kame Island panel
-        run: |
-          python3 scripts/kame_island.py
-          python3 scripts/goku_snake.py
+      - name: Regenerate Goku Snake panel
+        run: python3 scripts/goku_snake.py
         env:
           GITHUB_USER: ${{ github.repository_owner }}
       - name: Commit if changed
         run: |
-          if git diff --quiet assets/kame-island.svg assets/goku-snake.svg; then
+          if git diff --quiet assets/goku-snake.svg; then
             echo "No contribution changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/kame-island.svg assets/goku-snake.svg
-          git commit -m "Update Kame Island contributions"
+          git add assets/goku-snake.svg
+          git commit -m "Update Goku Snake contributions"
           git push
