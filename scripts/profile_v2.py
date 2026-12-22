@@ -375,7 +375,10 @@ def radar(d):
                  f'keySplines="0.4 0 0.6 1;0.22 0.61 0.36 1;0.4 0 0.6 1" '
                  f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
-                 f'keyTimes="0;0.08;0.9;0.97;1" dur="{dur}s" repeatCount="indefinite"/></path>')
+                 f'keyTimes="0;0.08;0.9;0.97;1" dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="stroke-width" '
+                 f'values="{width};{width * 1.22:.0f};{width * 0.88:.0f};{width * 1.15:.0f};{width}" '
+                 f'dur="0.45s" repeatCount="indefinite"/></path>')
     # beam head orb travelling the same path
     def orb(begin, opacity, scale):
         return (f'<g opacity="{opacity}">'
@@ -462,6 +465,46 @@ def radar(d):
              f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
              f'<animate attributeName="opacity" values="1;1;1;1;0;0;1" '
              f'keyTimes="0;0.01;0.035;0.06;0.1;0.97;1" dur="{dur}s" repeatCount="indefinite"/></circle>')
+    # Ka-me-ha-me-HA chant during charge, syllable by syllable
+    for i, syl in enumerate(["KA", "ME", "HA", "ME", "HAAAA!"]):
+        t0 = 0.004 + i * 0.012
+        body += (f'<text x="{128 + i * 8}" y="{gy - 62 - i * 4}" font-size="{30 + i * 7}" '
+                 f'font-weight="900" fill="#bae6fd" font-family="{SERIF}" text-anchor="middle" '
+                 f'opacity="0">{syl}'
+                 f'<animate attributeName="opacity" values="0;0;1;1;0" '
+                 f'keyTimes="0;{t0:.3f};{t0 + 0.008:.3f};0.11;0.16" dur="{dur}s" '
+                 f'repeatCount="indefinite"/></text>')
+    # ki flames rising around Goku while charging/firing
+    import random as _r
+    rng = _r.Random(42)
+    for i in range(16):
+        fx = 128 + rng.randint(-78, 78)
+        body += (f'<ellipse cx="{fx}" cy="{gy + 3 * step + 66}" rx="7" ry="18" '
+                 f'fill="#38bdf8" opacity="0">'
+                 f'<animate attributeName="cy" values="{gy + 3 * step + 66};{gy + 3 * step - 96}" '
+                 f'dur="{0.9 + (i % 5) * 0.14:.2f}s" begin="-{i * 0.11:.2f}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;0;.55;0" keyTimes="0;0.02;0.12;0.97" '
+                 f'dur="{dur}s" repeatCount="indefinite"/></ellipse>')
+    # shockwave rings + flash at the moment of firing
+    for delay, rmax in [(0, 120), (0.012, 84)]:
+        body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="8" fill="none" stroke="#bae6fd" '
+                 f'stroke-width="3" opacity="0">'
+                 f'<animate attributeName="r" values="8;8;{rmax};{rmax}" '
+                 f'keyTimes="0;{0.06 + delay:.3f};{0.11 + delay:.3f};1" dur="{dur}s" '
+                 f'repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;0;.9;0;0" '
+                 f'keyTimes="0;{0.06 + delay:.3f};{0.065 + delay:.3f};{0.11 + delay:.3f};1" '
+                 f'dur="{dur}s" repeatCount="indefinite"/></circle>')
+    body += (f'<rect x="0" y="0" width="{w}" height="{h}" fill="#dbeafe" opacity="0">'
+             f'<animate attributeName="opacity" values="0;0;.28;0;0" '
+             f'keyTimes="0;0.06;0.068;0.1;1" dur="{dur}s" repeatCount="indefinite"/></rect>')
+    # final explosion at last lit cell
+    ex, ey = center(*lit[-1])
+    body += (f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="10" fill="#bae6fd" opacity="0">'
+             f'<animate attributeName="r" values="10;10;64;84;10" '
+             f'keyTimes="0;0.88;0.915;0.96;1" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="0;0;.95;.35;0" '
+             f'keyTimes="0;0.88;0.9;0.96;1" dur="{dur}s" repeatCount="indefinite"/></circle>')
     return svg(f"Dragon Radar · {d['total']} contributions", h, body)
 
 
