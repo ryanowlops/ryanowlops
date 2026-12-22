@@ -312,7 +312,7 @@ def radar(d):
     dur = 26
     key_times = ";".join(f"{v / total:.4f}" for v in dists)
     path_values = ";".join(f"{x - 30:.0f} {y - 36:.0f}" for x, y in points)
-    eat = {p: dists[i + 1] / total for i, p in enumerate(lit)}
+    eat = {p: 0.06 + 0.82 * (dists[i + 1] / total) for i, p in enumerate(lit)}
     body = box(0, 0, w, h, BG)
     body += text(64, 84, "DRAGON RADAR", 19, GOLD, SANS, weight=800, space=4)
     body += text(1136, 84, f"{d['total']} CONTRIBUTIONS · 12 MONTHS", 19, MUTED, SANS, "end", 800, 2)
