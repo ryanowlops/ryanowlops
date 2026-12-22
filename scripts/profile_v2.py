@@ -364,12 +364,12 @@ def radar(d):
             qy = (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u ** 2 * y2
             blen += ((qx - px) ** 2 + (qy - py) ** 2) ** 0.5
             px, py = qx, qy
-    for width, color, op in [(16, "#38bdf8", ".35"), (9, "#7dd3fc", ".8"), (4, "#ffffff", "1")]:
+    for width, color, op in [(38, "#2563eb", ".30"), (26, "#38bdf8", ".55"), (15, "#7dd3fc", ".85"), (7, "#ffffff", "1")]:
         body += (f'<path d="{beam_path}" fill="none" stroke="{color}" stroke-width="{width}" '
                  f'stroke-linecap="round" stroke-linejoin="round" opacity="{op}" '
-                 f'stroke-dasharray="190 10000" stroke-dashoffset="190">'
+                 f'stroke-dasharray="340 10000" stroke-dashoffset="340">'
                  f'<animate attributeName="stroke-dashoffset" '
-                 f'values="190;190;{190 - blen:.0f};{190 - blen:.0f};190" '
+                 f'values="340;340;{340 - blen:.0f};{340 - blen:.0f};340" '
                  f'keyTimes="0;0.06;0.88;0.96;1" '
                  f'calcMode="linear" dur="{dur}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
@@ -395,13 +395,36 @@ def radar(d):
                 f'<animate attributeName="r" values="{16 * scale:.0f};{21 * scale:.0f};{16 * scale:.0f}" '
                 f'dur="0.55s" repeatCount="indefinite"/></circle>'
                 f'<circle r="{11 * scale:.0f}" fill="#bae6fd"/>'
-                f'<circle r="{5.5 * scale:.0f}" fill="#ffffff"/></g></g>')
+                f'<circle r="{5.5 * scale:.0f}" fill="#ffffff"/>'
+                + (''.join(
+                    f'<path d="M0 0L{14 + k * 4} {-16 + k * 9}L{8 + k * 3} {-6 + k * 7}L{26 + k * 5} {-20 + k * 11}" '
+                    f'fill="none" stroke="#fde68a" stroke-width="2" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.12;0.3;1" '
+                    f'dur="0.7s" begin="-{k * 0.18:.2f}s" repeatCount="indefinite"/></path>'
+                    for k in range(4)) if opacity == 1 else '')
+                + f'</g></g>')
+    # spiral ki rings streaming along the wave (Dragon Ball game style)
+    for width, dash, op, speed in [(44, "3 26", ".5", "0.5s"), (34, "2 18", ".65", "0.38s")]:
+        body += (f'<path d="{beam_path}" fill="none" stroke="#bae6fd" stroke-width="{width}" '
+                 f'stroke-linecap="round" opacity="0" stroke-dasharray="{dash}">'
+                 f'<animate attributeName="opacity" values="0;0;{op};{op};0" '
+                 f'keyTimes="0;0.06;0.12;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="stroke-dashoffset" values="0;-290" dur="{speed}" '
+                 f'repeatCount="indefinite"/></path>')
     body += orb(-dur + 0.36, 0.18, 0.82)
     body += orb(-dur + 0.24, 0.3, 0.9)
     body += orb(-dur + 0.12, 0.45, 0.96)
     body += orb(0, 1, 1.0)
     # Goku fixed at map head: charge orb small -> big at hands, recoil, bob
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
+             f'<ellipse cx="0" cy="-6" rx="86" ry="104" fill="#38bdf8" opacity="0">'
+             f'<animate attributeName="opacity" values="0;0;.22;.3;.22;0" '
+             f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<animate attributeName="ry" values="92;112;96;112;92" dur="0.8s" '
+             f'repeatCount="indefinite"/></ellipse>'
+             f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
+             f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
+             f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
              f'<animateTransform attributeName="transform" type="translate" additive="sum" '
              f'values="0 0;0 -6;0 0" keyTimes="0;0.5;1" '
              f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
