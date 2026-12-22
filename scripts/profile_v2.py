@@ -6,6 +6,7 @@ huge chapter numerals, alternating art/text spreads, thin rules,
 whitespace over decoration. Text is SVG (never baked), SMIL only.
 """
 import base64
+import hashlib
 import json
 import os
 import random
@@ -586,20 +587,23 @@ def main():
              ("allies", "AI allies", ""),
              ("radar", "Dragon Radar — 12 months of contributions", f"https://github.com/{USER}"),
              ("closing", "The journey continues", f"https://t.me/{USER}")]
+    def ver(name):
+        return hashlib.sha256(panels[name].encode()).hexdigest()[:8]
+
     markup = []
     for name, alt, link in order:
         if name == "capsules":
-            tag = f'<img src="assets/capsules.svg" alt="{escape(alt)}" width="100%" />'
+            tag = f'<img src="assets/capsules.svg?v={ver("capsules")}" alt="{escape(alt)}" width="100%" />'
             markup += ['<p align="center">', "  " + tag, "</p>", ""]
             tags = []
             for i, r in enumerate(d["projects"]):
-                t = (f'<a href="{r["html_url"]}"><img src="assets/capsule-{i + 1}.svg" '
+                t = (f'<a href="{r["html_url"]}"><img src="assets/capsule-{i + 1}.svg?v={ver(f"capsule-{i + 1}")}" '
                      f'alt="Capsule No.{i + 1:02d} · {escape(r["name"])}" width="49%" /></a>')
                 tags.append(t)
             for j in range(0, len(tags), 2):
                 markup += ['<p align="center">', *("  " + t for t in tags[j:j + 2]), "</p>", ""]
             continue
-        tag = f'<img src="assets/{name}.svg" alt="{escape(alt)}" width="100%" />'
+        tag = f'<img src="assets/{name}.svg?v={ver(name)}" alt="{escape(alt)}" width="100%" />'
         if link:
             tag = f'<a href="{link}">{tag}</a>'
         markup += ['<p align="center">', "  " + tag, "</p>", ""]
