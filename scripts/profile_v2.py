@@ -299,13 +299,12 @@ def radar(d):
                              {"count": 0, "level": 0})
               for di in range(7)] for wi in range(53)]
     colors = ["#1a1a22", "#5a2d0c", "#9a4a12", "#e06a1a", "#ffb35d"]
-    lit = [(wi, di) for wi in range(53)
-           for di in (range(7) if wi % 2 == 0 else range(6, -1, -1))
-           if weeks[wi][di]["count"] > 0]
+    lit = sorted([(wi, di) for wi in range(53) for di in range(7)
+                  if weeks[wi][di]["count"] > 0], key=lambda p: (p[0], p[1]))
 
     def center(wi, di):
         return gx + wi * step + cell / 2, gy + di * step + cell / 2
-    points = [(-70, gy + 3 * step)] + [center(*p) for p in lit] + [(w + 80, gy + 3 * step)]
+    points = [(-90, gy + 3 * step)] + [center(*p) for p in lit] + [(w + 110, gy + 3 * step)]
     dists = [0.0]
     for (x1, y1), (x2, y2) in zip(points, points[1:]):
         dists.append(dists[-1] + ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5)
@@ -333,15 +332,33 @@ def radar(d):
             anim = ""
             if (wi, di) in eat:
                 t = eat[(wi, di)]
+                tp = min(0.99, t + 0.014)
                 anim = (f'<animate attributeName="opacity" values="1;1;0.15;0.15;1" '
                         f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};0.985;1" '
+                        f'dur="{dur}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="width" values="{cell};{cell};{cell + 10};{cell}" '
+                        f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};{tp:.4f}" '
+                        f'dur="{dur}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="height" values="{cell};{cell};{cell + 10};{cell}" '
+                        f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};{tp:.4f}" '
                         f'dur="{dur}s" repeatCount="indefinite"/>')
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
-    goku = base64.b64encode(open(os.path.join(OUT, "goku-2.webp"), "rb").read()).decode()
-    body += (f'<g><animateTransform attributeName="transform" type="translate" '
-             f'values="{path_values}" keyTimes="{key_times}" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<image href="data:image/webp;base64,{goku}" width="60" height="72"/></g>')
+    goku = base64.b64encode(open(os.path.join(OUT, "goku-kame.webp"), "rb").read()).decode()
+    motion_path = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in points)
+    def flyer(begin, opacity, scale):
+        return (f'<g opacity="{opacity}">'
+                f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
+                f'calcMode="paced" path="{motion_path}"/>'
+                f'<g><animateTransform attributeName="transform" type="translate" '
+                f'values="0 0;0 -4;0 0" dur="0.9s" repeatCount="indefinite"/>'
+                f'<image href="data:image/webp;base64,{goku}" x="{-52 * scale:.0f}" '
+                f'y="{-40 * scale:.0f}" width="{104 * scale:.0f}" height="{80 * scale:.0f}"/>'
+                f'</g></g>')
+    body += flyer(-dur + 0.42, 0.16, 0.9)
+    body += flyer(-dur + 0.28, 0.26, 0.95)
+    body += flyer(-dur + 0.14, 0.4, 1.0)
+    body += flyer(0, 1, 1.05)
     return svg(f"Radar Ngọc Rồng · {d['total']} đóng góp", h, body)
 
 
