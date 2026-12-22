@@ -449,7 +449,7 @@ def radar(d):
                      ("18 -4;8 1;12 -2;8 1;12 -2;8 1", "0;0.1;0.3;0.5;0.7;0.9", "0;1;0;0", "0;0.07;0.9;1"),  # firing strain
                      ("8 1;2 4;0 0", "0;0.94;1", "0;1;0;0", "0;0.9;0.97;1"),          # recover
                  ]))
-             f'</g>')
+             + f'</g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
              f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
              f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
