@@ -126,13 +126,13 @@ def cover(d):
                    f'values="0;360;720" dur="{7 + i % 3}s" begin="-{i}s" repeatCount="indefinite"/>'
                    f'{leaf}</g></g>')
     body = picture("kame", 0, 0, 1200, 640) + box(0, 320, 1200, 320, "url(#fade)") + stars + leaves
-    body += text(64, 92, "SỐ 01 · TẠP CHÍ CHIẾN BINH", 19, GOLD, SANS, weight=800, space=5)
+    body += text(64, 92, "ISSUE 01 · WARRIOR MAGAZINE", 19, GOLD, SANS, weight=800, space=5)
     body += text(60, 512, "SON", 150, CREAM, SERIF, weight=900, space=2)
     body += text(60, 612, "GOKU", 150, ORANGE, SERIF, weight=900, space=2)
     body += text(1136, 512, "@" + USER, 30, CREAM, SERIF, "end", 700)
     body += text(1136, 556, "github.com/" + USER, 21, MUTED, SANS, "end", 600)
     body += text(1136, 588, "t.me/" + USER, 21, MUTED, SANS, "end", 600)
-    body += text(1136, 92, f"{d['total']} đóng góp · 12 tháng", 20, CREAM, SANS, "end", 700)
+    body += text(1136, 92, f"{d['total']} contributions · 12 months", 20, CREAM, SANS, "end", 700)
     defs = ('<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="#0a0a0f" stop-opacity="0"/>'
             '<stop offset="1" stop-color="#0a0a0f" stop-opacity="0.97"/></linearGradient>')
@@ -163,30 +163,30 @@ def chapter(num, kicker, title_lines, story, art_name, flip=False):
 
 def stats(d):
     body = box(0, 0, 1200, 300, BG)
-    body += text(64, 84, "SỨC MẠNH HIỆN TẠI", 19, GOLD, SANS, weight=800, space=4)
+    body += text(64, 84, "CURRENT POWER", 19, GOLD, SANS, weight=800, space=4)
     body += line(64, 108, 1136, 108)
-    items = [(str(d["total"]), "đóng góp · 12 tháng"),
-             (str(d["longest"]), "ngày · kỷ lục chuỗi"),
-             (str(d["streak"]), "ngày · chuỗi hiện tại"),
-             ("9000+", "power level · vẫn đang tăng")]
+    items = [(str(d["total"]), "contributions · 12 months"),
+             (str(d["longest"]), "days · longest streak"),
+             (str(d["streak"]), "days · current streak"),
+             ("9000+", "power level · still rising")]
     for i, (v, label) in enumerate(items):
         x = 64 + i * 272
         body += text(x, 208, v, 72, CREAM if i < 3 else ORANGE, SERIF, weight=900)
         body += text(x + 2, 248, label, 19, MUTED, SANS, weight=600)
         if i:
             body += line(x - 36, 140, x - 36, 252)
-    return svg("Sức mạnh hiện tại", 300, body)
+    return svg("Current power", 300, body)
 
 
 def techniques():
-    rows = [("TypeScript · React", "giao diện web & desktop"),
-            ("Python · Flask", "backend & tự động hóa"),
-            ("AI · LLM · MCP", "agent, tool, kiểm chứng"),
-            ("Tauri · Desktop", "app native nhẹ, nhanh"),
-            ("SQLite · Docker", "dữ liệu & đóng gói"),
-            ("GitHub Actions", "CI/CD, tự động cập nhật")]
+    rows = [("TypeScript · React", "web & desktop interfaces"),
+            ("Python · Flask", "backend & automation"),
+            ("AI · LLM · MCP", "agents, tools, verification"),
+            ("Tauri · Desktop", "light, fast native apps"),
+            ("SQLite · Docker", "data & packaging"),
+            ("GitHub Actions", "CI/CD, auto-updates")]
     body = box(0, 0, 1200, 560, BG)
-    body += text(64, 84, "KỸ THUẬT", 19, GOLD, SANS, weight=800, space=4)
+    body += text(64, 84, "SKILLS", 19, GOLD, SANS, weight=800, space=4)
     body += text(1136, 84, "STACK", 19, MUTED, SANS, "end", 800, 4)
     body += line(64, 108, 1136, 108)
     y = 168
@@ -197,7 +197,7 @@ def techniques():
         if i < len(rows) - 1:
             body += line(64, y + 28, 1136, y + 28)
         y += 66
-    return svg("Kỹ thuật", 560, body)
+    return svg("Skills", 560, body)
 
 
 def episodes(d):
@@ -250,7 +250,7 @@ def capsule(repo, i):
     body += "</g>"
     name = repo["name"] if len(repo["name"]) <= 20 else repo["name"][:18] + "…"
     body += text(290, 84, name, 38, CREAM, SERIF, weight=900)
-    desc = (repo["description"] or "Bấm để mở viên nang xem mã nguồn.").strip()
+    desc = (repo["description"] or "Click the capsule to view the source.").strip()
     if len(desc) > 44:
         desc = desc[:42].rstrip() + "…"
     body += text(292, 122, desc, 19, MUTED, SANS, weight=500)
@@ -264,14 +264,14 @@ def capsule(repo, i):
 def capsules_header():
     body = box(0, 0, 1200, 150, BG)
     body += text(64, 84, "CAPSULE CORP", 19, GOLD, SANS, weight=800, space=4)
-    body += text(1136, 84, "BẤM VIÊN NANG ĐỂ MỞ REPO", 19, MUTED, SANS, "end", 800, 2)
+    body += text(1136, 84, "CLICK A CAPSULE TO OPEN THE REPO", 19, MUTED, SANS, "end", 800, 2)
     body += line(64, 108, 1136, 108)
     return svg("Capsule Corp", 150, body)
 
 
 def allies():
     body = box(0, 0, 1200, 460, BG)
-    body += text(64, 84, "ĐỒNG ĐỘI", 19, GOLD, SANS, weight=800, space=4)
+    body += text(64, 84, "ALLIES", 19, GOLD, SANS, weight=800, space=4)
     body += text(1136, 84, "Z FIGHTERS · AI", 19, MUTED, SANS, "end", 800, 3)
     body += line(64, 108, 1136, 108)
     names = [("Claude", "#ff904c"), ("Codex", "#78bdff"),
@@ -284,8 +284,8 @@ def allies():
                  + picture("summons", x - i * 248, 140, 992, 220) + "</g>")
         body += box(x, 140, 248, 220, "none", f'stroke="{color}" stroke-width="2"')
         body += text(x, 408, name, 30, CREAM, SERIF, weight=800)
-    body += text(64, 440, "Mạnh đến đâu cũng phải qua cổng kiểm chứng.", 20, MUTED, SANS, weight=500)
-    return svg("Đồng đội AI", 460, body, defs)
+    body += text(64, 440, "However strong, everyone passes the verification gate.", 20, MUTED, SANS, weight=500)
+    return svg("AI allies", 460, body, defs)
 
 
 def radar(d):
@@ -314,10 +314,10 @@ def radar(d):
     path_values = ";".join(f"{x - 30:.0f} {y - 36:.0f}" for x, y in points)
     eat = {p: dists[i + 1] / total for i, p in enumerate(lit)}
     body = box(0, 0, w, h, BG)
-    body += text(64, 84, "RADAR NGỌC RỒNG", 19, GOLD, SANS, weight=800, space=4)
-    body += text(1136, 84, f"{d['total']} ĐÓNG GÓP · 12 THÁNG", 19, MUTED, SANS, "end", 800, 2)
+    body += text(64, 84, "DRAGON RADAR", 19, GOLD, SANS, weight=800, space=4)
+    body += text(1136, 84, f"{d['total']} CONTRIBUTIONS · 12 MONTHS", 19, MUTED, SANS, "end", 800, 2)
     body += line(64, 108, 1136, 108)
-    body += text(64, 152, "Mỗi ô là một ngày. Ô càng sáng, ngày đó càng cháy.",
+    body += text(64, 152, "Each cell is a day. The brighter it burns, the harder that day went.",
                  21, MUTED, SANS, weight=500)
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     seen = set()
@@ -344,32 +344,58 @@ def radar(d):
                         f'dur="{dur}s" repeatCount="indefinite"/>')
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
-    goku = base64.b64encode(open(os.path.join(OUT, "goku-kame.webp"), "rb").read()).decode()
+    goku = base64.b64encode(open(os.path.join(OUT, "goku-cloud.webp"), "rb").read()).decode()
     motion_path = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in points)
+
+    def beam(scale):
+        """Kamehameha shooting OUT of the hands: extends, recoils, particles."""
+        hx, hy = 34 * scale, -16 * scale
+        parts = ""
+        for i in range(7):
+            dy = (i - 3) * 5
+            parts += (f'<circle cx="{hx}" cy="{hy + dy}" r="{3.2 - abs(i - 3) * 0.4:.1f}" fill="#bae6fd">'
+                      f'<animate attributeName="cx" values="{hx};{hx + 210}" dur="0.55s" '
+                      f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/>'
+                      f'<animate attributeName="opacity" values="1;0" dur="0.55s" '
+                      f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/></circle>')
+        return (f'<g>'
+                f'<ellipse cx="{hx}" cy="{hy}" rx="16" ry="13" fill="#7dd3fc" opacity=".55">'
+                f'<animate attributeName="rx" values="11;19;11" dur="0.5s" repeatCount="indefinite"/></ellipse>'
+                f'<g transform="translate({hx} {hy})">'
+                f'<animateTransform attributeName="transform" type="scale" '
+                f'values="0.15 0.7;1 1;0.92 0.94;1 1;0.15 0.7" keyTimes="0;0.18;0.5;0.82;1" '
+                f'dur="1.8s" repeatCount="indefinite" additive="sum"/>'
+                f'<rect x="0" y="-11" width="205" height="22" rx="11" fill="#38bdf8" opacity=".45"/>'
+                f'<rect x="0" y="-6" width="205" height="12" rx="6" fill="#7dd3fc" opacity=".85"/>'
+                f'<rect x="0" y="-2.5" width="205" height="5" rx="2.5" fill="#ffffff"/>'
+                f'<ellipse cx="205" cy="0" rx="17" ry="15" fill="#bae6fd" opacity=".8"/>'
+                f'</g>{parts}</g>')
+
     def flyer(begin, opacity, scale):
         return (f'<g opacity="{opacity}">'
                 f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
                 f'calcMode="paced" path="{motion_path}"/>'
                 f'<g><animateTransform attributeName="transform" type="translate" '
                 f'values="0 0;0 -4;0 0" dur="0.9s" repeatCount="indefinite"/>'
-                f'<image href="data:image/webp;base64,{goku}" x="{-52 * scale:.0f}" '
-                f'y="{-40 * scale:.0f}" width="{104 * scale:.0f}" height="{80 * scale:.0f}"/>'
-                f'</g></g>')
+                f'<image href="data:image/webp;base64,{goku}" x="{-56 * scale:.0f}" '
+                f'y="{-42 * scale:.0f}" width="{112 * scale:.0f}" height="{84 * scale:.0f}"/>'
+                + (beam(scale) if opacity == 1 else '')
+                + f'</g></g>')
     body += flyer(-dur + 0.42, 0.16, 0.9)
     body += flyer(-dur + 0.28, 0.26, 0.95)
     body += flyer(-dur + 0.14, 0.4, 1.0)
     body += flyer(0, 1, 1.05)
-    return svg(f"Radar Ngọc Rồng · {d['total']} đóng góp", h, body)
+    return svg(f"Dragon Radar · {d['total']} contributions", h, body)
 
 
 def closing():
     body = box(0, 0, 1200, 260, BG)
     body += line(64, 40, 1136, 40)
-    body += text(600, 128, "“Hành trình vẫn tiếp tục.”", 44, CREAM, SERIF, "middle", 900)
-    body += text(600, 176, "Từng dòng code, từng ánh đèn.", 22, MUTED, SANS, "middle", 500)
+    body += text(600, 128, "“The journey continues.”", 44, CREAM, SERIF, "middle", 900)
+    body += text(600, 176, "Every line of code, every light on.", 22, MUTED, SANS, "middle", 500)
     body += text(600, 224, f"github.com/{USER}    ·    t.me/{USER}",
                  21, GOLD, SANS, "middle", 700, 1)
-    return svg("Hành trình vẫn tiếp tục", 260, body)
+    return svg("The journey continues", 260, body)
 
 
 def main():
@@ -392,12 +418,12 @@ def main():
         if os.path.exists(p):
             os.remove(p)
     order = [("cover", "SON GOKU — @" + USER, ""),
-             ("stats", "Sức mạnh hiện tại", ""),
-             ("techniques", "Kỹ thuật", ""),
-             ("capsules", "Capsule Corp — bấm viên nang để mở repo", ""),
-             ("allies", "Đồng đội AI", ""),
-             ("radar", "Radar Ngọc Rồng — đóng góp 12 tháng", f"https://github.com/{USER}"),
-             ("closing", "Hành trình vẫn tiếp tục", f"https://t.me/{USER}")]
+             ("stats", "Current power", ""),
+             ("techniques", "Skills", ""),
+             ("capsules", "Capsule Corp — click a capsule to open the repo", ""),
+             ("allies", "AI allies", ""),
+             ("radar", "Dragon Radar — 12 months of contributions", f"https://github.com/{USER}"),
+             ("closing", "The journey continues", f"https://t.me/{USER}")]
     markup = []
     for name, alt, link in order:
         if name == "capsules":

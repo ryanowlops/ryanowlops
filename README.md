@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg" alt="Sức mạnh hiện tại" width="100%" />
+  <img src="assets/stats.svg" alt="Current power" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/techniques.svg" alt="Kỹ thuật" width="100%" />
+  <img src="assets/techniques.svg" alt="Skills" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/capsules.svg" alt="Capsule Corp — bấm viên nang để mở repo" width="100%" />
+  <img src="assets/capsules.svg" alt="Capsule Corp — click a capsule to open the repo" width="100%" />
 </p>
 
 <p align="center">
@@ -29,13 +29,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/allies.svg" alt="Đồng đội AI" width="100%" />
+  <img src="assets/allies.svg" alt="AI allies" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg" alt="Radar Ngọc Rồng — đóng góp 12 tháng" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://t.me/ryanowlops"><img src="assets/closing.svg" alt="Hành trình vẫn tiếp tục" width="100%" /></a>
+  <a href="https://t.me/ryanowlops"><img src="assets/closing.svg" alt="The journey continues" width="100%" /></a>
 </p>
