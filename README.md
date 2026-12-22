@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.svg" alt="SON GOKU — @ryanowlops" width="100%" />
+  <img src="assets/cover.svg?v=ball3d" alt="SON GOKU — @ryanowlops" width="100%" />
 </p>
 
 <p align="center">
