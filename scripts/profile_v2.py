@@ -345,7 +345,8 @@ def radar(d):
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
     goku = base64.b64encode(open(os.path.join(OUT, "goku-cloud.webp"), "rb").read()).decode()
-    goku_charge = base64.b64encode(open(os.path.join(OUT, "goku-charge.webp"), "rb").read()).decode()
+    goku_frames = [base64.b64encode(open(os.path.join(OUT, f"goku-f{i}.webp"), "rb").read()).decode()
+                   for i in range(1, 7)]
     # Goku stands at the head of the map; the beam travels through lit cells.
     motion_path = f"M{points[1][0]:.0f} {points[1][1]:.0f}"
     for (x1, y1), (x2, y2) in zip(points[1:], points[2:]):
@@ -430,30 +431,25 @@ def radar(d):
              f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
              f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
-             # firing motion: charge pose (hands pulled back) -> thrust pose
-             f'<g><animateTransform attributeName="transform" type="scale" additive="sum" '
-             f'values="1 1;0.92 1.08;0.9 1.1;0.9 1.1;1 1" keyTimes="0;0.03;0.055;0.9;1" '
-             f'dur="{dur}s" repeatCount="indefinite"/>'
-             f'<animateTransform attributeName="transform" type="translate" '
-             f'values="6 0;-10 3;-14 4;-14 4;6 0" keyTimes="0;0.03;0.055;0.9;1" '
-             f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.4 0 0.6 1;0.4 0 0.6 1" '
-             f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<image href="data:image/webp;base64,{goku_charge}" x="-105" y="-82" '
-             f'width="210" height="164">'
-             f'<animate attributeName="opacity" values="1;1;0;0;1" '
-             f'keyTimes="0;0.055;0.065;0.95;1" dur="{dur}s" repeatCount="indefinite"/></image></g>'
-             f'<g><animateTransform attributeName="transform" type="scale" additive="sum" '
-             f'values="1 1;1 1;1.1 0.92;1.04 0.97;1.06 0.95;1.04 0.97;1 1" '
-             f'keyTimes="0;0.055;0.075;0.12;0.5;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<animateTransform attributeName="transform" type="translate" '
-             f'values="0 0;0 0;16 -3;7 1;11 -2;7 1;11 -2;7 1;0 0" '
-             f'keyTimes="0;0.055;0.075;0.14;0.3;0.5;0.7;0.9;1" '
-             f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" '
-             f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<image href="data:image/webp;base64,{goku}" x="-105" y="-82" '
-             f'width="210" height="164" opacity="0">'
-             f'<animate attributeName="opacity" values="0;0;1;1;0" '
-             f'keyTimes="0;0.055;0.065;0.95;1" dur="{dur}s" repeatCount="indefinite"/></image></g>'
+             # game-engine sprite animation: 6 frames, uneven timing (hold poses)
+             + "".join(
+                 f'<g><animateTransform attributeName="transform" type="translate" '
+                 f'values="{tx}" keyTimes="{kt}" calcMode="spline" '
+                 f'keySplines="{";".join(["0.4 0 0.6 1"] * (len(kt.split(";")) - 1))}" '
+                 f'dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<image href="data:image/webp;base64,{goku_frames[i]}" x="-105" y="-82" '
+                 f'width="210" height="164" opacity="0">'
+                 f'<animate attributeName="opacity" calcMode="discrete" '
+                 f'values="{op}" keyTimes="{okt}" dur="{dur}s" '
+                 f'repeatCount="indefinite"/></image></g>'
+                 for i, (tx, kt, op, okt) in enumerate([
+                     ("0 0;0 0;0 0", "0;0.01;1", "1;0;0;1", "0;0.01;0.97;1"),          # idle
+                     ("0 0;-6 2;-6 2;0 0", "0;0.025;0.9;1", "0;1;0;0", "0;0.01;0.025;1"),  # cup hands
+                     ("-6 2;-14 5;-16 6;-14 5", "0;0.04;0.055;1", "0;1;0;0", "0;0.025;0.055;1"),  # charge crouch
+                     ("-14 5;18 -4;18 -4", "0;0.07;1", "0;1;0;0", "0;0.055;0.07;1"),   # thrust
+                     ("18 -4;8 1;12 -2;8 1;12 -2;8 1", "0;0.1;0.3;0.5;0.7;0.9", "0;1;0;0", "0;0.07;0.9;1"),  # firing strain
+                     ("8 1;2 4;0 0", "0;0.94;1", "0;1;0;0", "0;0.9;0.97;1"),          # recover
+                 ]))
              f'</g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
              f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
