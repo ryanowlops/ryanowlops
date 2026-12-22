@@ -133,54 +133,9 @@ def cover(d):
     body += text(1136, 556, "github.com/" + USER, 21, MUTED, SANS, "end", 600)
     body += text(1136, 588, "t.me/" + USER, 21, MUTED, SANS, "end", 600)
     body += text(1136, 92, f"{d['total']} contributions · 12 months", 20, CREAM, SANS, "end", 700)
-    # 3D spinning dragon ball with Goku beside it
-    import base64 as _b64
-    goku5 = _b64.b64encode(open(os.path.join(OUT, "goku-f5.webp"), "rb").read()).decode()
-    stars_ball = "".join(
-        f'<path d="M{sx} {sy - 13}L{sx + 4} {sy - 4}L{sx + 13} {sy - 4}L{sx + 6} {sy + 2}'
-        f'L{sx + 8} {sy + 11}L{sx} {sy + 5}L{sx - 8} {sy + 11}L{sx - 6} {sy + 2}'
-        f'L{sx - 13} {sy - 4}L{sx - 4} {sy - 4}Z" fill="#b91c1c" opacity=".85"/>'
-        for sx, sy in [(880, 250), (940, 220), (1000, 250), (910, 310), (970, 310),
-                       (940, 270), (1060, 250), (1030, 310), (820, 250), (850, 310)])
-    body += (
-        f'<g><animateTransform attributeName="transform" type="translate" '
-        f'values="0 0;0 -14;0 0" keyTimes="0;0.5;1" '
-        f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
-        f'dur="3.6s" repeatCount="indefinite"/>'
-        f'<ellipse cx="940" cy="392" rx="96" ry="16" fill="#000" opacity=".45">'
-        f'<animate attributeName="rx" values="96;78;96" dur="3.6s" repeatCount="indefinite"/></ellipse>'
-        f'<circle cx="940" cy="272" r="118" fill="#f97316" opacity=".28">'
-        f'<animate attributeName="r" values="108;126;108" dur="2.4s" repeatCount="indefinite"/></circle>'
-        f'<circle cx="940" cy="272" r="104" fill="url(#ball3d)"/>'
-        f'<clipPath id="ballclip"><circle cx="940" cy="272" r="104"/></clipPath>'
-        f'<g clip-path="url(#ballclip)"><g>'
-        f'<animateTransform attributeName="transform" type="translate" '
-        f'values="0 0;-240 0" dur="5s" repeatCount="indefinite"/>{stars_ball}</g>'
-        f'<rect x="836" y="168" width="208" height="208" fill="url(#ballshade)"/></g>'
-        f'<ellipse cx="898" cy="214" rx="42" ry="24" fill="#fff" opacity=".55" '
-        f'transform="rotate(-32 898 214)"/>'
-        f'<circle cx="940" cy="272" r="104" fill="none" stroke="#fdba74" '
-        f'stroke-width="2" opacity=".7"/>'
-        f'<ellipse cx="940" cy="272" rx="148" ry="34" fill="none" stroke="#fbbf24" '
-        f'stroke-width="3" opacity=".65" stroke-dasharray="10 8" '
-        f'transform="rotate(-14 940 272)">'
-        f'<animate attributeName="stroke-dashoffset" values="0;-360" dur="4s" '
-        f'repeatCount="indefinite"/></ellipse></g>'
-        f'<g transform="translate(742 300)"><animateTransform attributeName="transform" '
-        f'type="translate" additive="sum" values="0 0;6 -8;0 0" keyTimes="0;0.5;1" '
-        f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
-        f'dur="3.6s" repeatCount="indefinite"/>'
-        f'<image href="data:image/webp;base64,{goku5}" x="-82" y="-120" width="164" height="240"/></g>')
     defs = ('<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="#0a0a0f" stop-opacity="0"/>'
-            '<stop offset="1" stop-color="#0a0a0f" stop-opacity="0.97"/></linearGradient>'
-            '<radialGradient id="ball3d" cx="34%" cy="28%" r="78%">'
-            '<stop offset="0%" stop-color="#ffedd5"/><stop offset="34%" stop-color="#fdba74"/>'
-            '<stop offset="68%" stop-color="#f97316"/><stop offset="100%" stop-color="#9a3412"/>'
-            '</radialGradient>'
-            '<radialGradient id="ballshade" cx="32%" cy="26%" r="82%">'
-            '<stop offset="55%" stop-color="#000" stop-opacity="0"/>'
-            '<stop offset="100%" stop-color="#431407" stop-opacity=".55"/></radialGradient>')
+            '<stop offset="1" stop-color="#0a0a0f" stop-opacity="0.97"/></linearGradient>')
     return svg("SON GOKU — @" + USER, 640, body, defs)
 
 
