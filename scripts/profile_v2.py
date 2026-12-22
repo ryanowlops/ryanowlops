@@ -345,7 +345,11 @@ def radar(d):
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
     goku = base64.b64encode(open(os.path.join(OUT, "goku-cloud.webp"), "rb").read()).decode()
-    motion_path = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in points)
+    # arcs: quadratic lift between waypoints (12 principles: arcs)
+    motion_path = f"M{points[0][0]:.0f} {points[0][1]:.0f}"
+    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - min(26, abs(x2 - x1) * 0.18 + 6)
+        motion_path += f" Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}"
 
     def beam(scale):
         """Kamehameha shooting OUT of the hands (hands at sprite right edge)."""
@@ -361,8 +365,10 @@ def radar(d):
         def layer(y, h, fill, op):
             return (f'<rect x="{hx}" y="{hy + y}" width="30" height="{h}" rx="{h / 2}" '
                     f'fill="{fill}" opacity="{op}">'
-                    f'<animate attributeName="width" values="30;215;198;215;30" '
-                    f'keyTimes="0;0.18;0.5;0.82;1" dur="1.8s" repeatCount="indefinite"/></rect>')
+                    f'<animate attributeName="width" values="30;30;232;205;218;30" '
+                    f'keyTimes="0;0.14;0.22;0.5;0.82;1" '
+                    f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                    f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/></rect>')
         return (f'<g>'
                 f'<ellipse cx="{hx}" cy="{hy}" rx="15" ry="12" fill="#7dd3fc" opacity=".6">'
                 f'<animate attributeName="rx" values="10;18;10" dur="0.5s" repeatCount="indefinite"/>'
@@ -372,20 +378,56 @@ def radar(d):
                 + layer(-6, 12, "#7dd3fc", ".85")
                 + layer(-2.5, 5, "#ffffff", "1")
                 + f'<ellipse cx="{hx + 30}" cy="{hy}" rx="16" ry="14" fill="#bae6fd" opacity=".85">'
-                  f'<animate attributeName="cx" values="{hx + 30};{hx + 215};{hx + 198};{hx + 215};{hx + 30}" '
-                  f'keyTimes="0;0.18;0.5;0.82;1" dur="1.8s" repeatCount="indefinite"/></ellipse>'
+                  f'<animate attributeName="cx" values="{hx + 30};{hx + 30};{hx + 232};{hx + 205};{hx + 218};{hx + 30}" '
+                  f'keyTimes="0;0.14;0.22;0.5;0.82;1" '
+                  f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                  f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/></ellipse>'
                 + parts + '</g>')
 
     def flyer(begin, opacity, scale):
         return (f'<g opacity="{opacity}">'
                 f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
                 f'calcMode="paced" path="{motion_path}"/>'
-                f'<g><animateTransform attributeName="transform" type="translate" '
-                f'values="0 0;0 -4;0 0" dur="0.9s" repeatCount="indefinite"/>'
+                f'<g>'
+                f'<animateTransform attributeName="transform" type="translate" '
+                f'values="0 0;-7 2;3 -2;-9 1;0 0" keyTimes="0;0.14;0.2;0.3;1" '
+                f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
+                f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/>'
+                f'<animateTransform attributeName="transform" type="scale" additive="sum" '
+                f'values="1 1;0.94 1.07;1.09 0.93;0.97 1.04;1 1" keyTimes="0;0.14;0.2;0.34;1" '
+                f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
+                f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/>'
+                f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+                f'values="0 0;0 -5;0 0" keyTimes="0;0.5;1" '
+                f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
+                f'dur="1.1s" repeatCount="indefinite"/>'
                 f'<image href="data:image/webp;base64,{goku}" x="{-56 * scale:.0f}" '
                 f'y="{-42 * scale:.0f}" width="{112 * scale:.0f}" height="{84 * scale:.0f}"/>'
                 + (beam(scale) if opacity == 1 else '')
                 + f'</g></g>')
+    # hit bursts: flash ring + sparks when the beam eats a cell (juice)
+    import math
+    for (wi, di), t in eat.items():
+        cx, cy = center(wi, di)
+        t0, t1 = t, min(0.995, t + 0.02)
+        body += (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="4" fill="none" stroke="#bae6fd" '
+                 f'stroke-width="2" opacity="0">'
+                 f'<animate attributeName="r" values="4;4;26" keyTimes="0;{t0:.4f};{t1:.4f}" '
+                 f'dur="{dur}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;0;0.9;0" '
+                 f'keyTimes="0;{t0:.4f};{t0 + 0.002:.4f};{t1:.4f}" dur="{dur}s" '
+                 f'repeatCount="indefinite"/></circle>')
+        for k in range(6):
+            ang = k * math.tau / 6 + wi
+            ex, ey = cx + 24 * math.cos(ang), cy + 24 * math.sin(ang)
+            body += (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="2.4" fill="#fde68a" opacity="0">'
+                     f'<animate attributeName="cx" values="{cx:.0f};{cx:.0f};{ex:.0f}" '
+                     f'keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="cy" values="{cy:.0f};{cy:.0f};{ey:.0f}" '
+                     f'keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" values="0;0;1;0" '
+                     f'keyTimes="0;{t0:.4f};{t0 + 0.002:.4f};{t1:.4f}" dur="{dur}s" '
+                     f'repeatCount="indefinite"/></circle>')
     body += flyer(-dur + 0.42, 0.16, 0.9)
     body += flyer(-dur + 0.28, 0.26, 0.95)
     body += flyer(-dur + 0.14, 0.4, 1.0)
