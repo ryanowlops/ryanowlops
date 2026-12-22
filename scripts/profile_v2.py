@@ -421,7 +421,7 @@ def radar(d):
     body += orb(-dur + 0.24, 0.3, 0.9)
     body += orb(-dur + 0.12, 0.45, 0.96)
     body += orb(0, 1, 1.0)
-    # Goku PERMANENTLY fixed at map head: no bob, no recoil, only beam moves
+    # Goku at map head: game-engine 6-frame sprite animation, uneven timing
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
              f'<ellipse cx="0" cy="-6" rx="86" ry="104" fill="#38bdf8" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.22;.3;.22;0" '
@@ -431,7 +431,6 @@ def radar(d):
              f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
              f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
-             # game-engine sprite animation: 6 frames, uneven timing (hold poses)
              + "".join(
                  f'<g><animateTransform attributeName="transform" type="translate" '
                  f'values="{tx}" keyTimes="{kt}" calcMode="spline" '
