@@ -423,7 +423,7 @@ def radar(d):
     body += orb(0, 1, 1.0)
     # Goku at map head: game-engine 6-frame sprite animation, uneven timing
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
-             f'<ellipse cx="0" cy="-6" rx="86" ry="104" fill="#38bdf8" opacity="0">'
+             f'<ellipse cx="0" cy="-6" rx="92" ry="112" fill="#f59e0b" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.22;.3;.22;0" '
              f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
              f'<animate attributeName="ry" values="92;112;96;112;92" dur="0.8s" '
