@@ -2,7 +2,7 @@ name: Goku profile
 
 on:
   schedule:
-    - cron: "17 17 * * *"   # daily 00:17 Asia/Saigon
+    - cron: "7 * * * *"   # hourly: sky phase + fresh data
   workflow_dispatch:
 
 permissions:
