@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/cover.svg?v=90a0a7c3" alt="SON GOKU — @ryanowlops" width="100%" />
+  <img src="assets/cover.svg?v=cef26b5a" alt="SON GOKU — @ryanowlops" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg?v=847a33b0" alt="Current power" width="100%" />
+  <img src="assets/stats.svg?v=d5ab449a" alt="Current power" width="100%" />
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=99483a00" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=08475736" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
 </p>
 
 <p align="center">
