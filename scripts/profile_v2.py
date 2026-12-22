@@ -345,6 +345,7 @@ def radar(d):
             body += (f'<rect x="{gx + wi * step:.1f}" y="{gy + di * step:.1f}" width="{cell}" '
                      f'height="{cell}" rx="4" fill="{colors[min(entry["level"], 4)]}">{anim}</rect>')
     goku = base64.b64encode(open(os.path.join(OUT, "goku-cloud.webp"), "rb").read()).decode()
+    goku_charge = base64.b64encode(open(os.path.join(OUT, "goku-charge.webp"), "rb").read()).decode()
     # Goku stands at the head of the map; the beam travels through lit cells.
     motion_path = f"M{points[1][0]:.0f} {points[1][1]:.0f}"
     for (x1, y1), (x2, y2) in zip(points[1:], points[2:]):
@@ -425,7 +426,24 @@ def radar(d):
              f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
              f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
-             f'<image href="data:image/webp;base64,{goku}" x="-105" y="-82" width="210" height="164"/>'
+             # firing motion: charge pose (hands pulled back) -> thrust pose
+             f'<g><animateTransform attributeName="transform" type="translate" '
+             f'values="6 0;-10 3;-14 4;-14 4;6 0" keyTimes="0;0.03;0.055;0.9;1" '
+             f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.4 0 0.6 1;0.4 0 0.6 1" '
+             f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<image href="data:image/webp;base64,{goku_charge}" x="-105" y="-82" '
+             f'width="210" height="164">'
+             f'<animate attributeName="opacity" values="1;1;0;0;1" '
+             f'keyTimes="0;0.055;0.065;0.95;1" dur="{dur}s" repeatCount="indefinite"/></image></g>'
+             f'<g><animateTransform attributeName="transform" type="translate" '
+             f'values="0 0;0 0;16 -3;8 0;10 -1;8 0;0 0" '
+             f'keyTimes="0;0.055;0.075;0.12;0.5;0.9;1" '
+             f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" '
+             f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<image href="data:image/webp;base64,{goku}" x="-105" y="-82" '
+             f'width="210" height="164" opacity="0">'
+             f'<animate attributeName="opacity" values="0;0;1;1;0" '
+             f'keyTimes="0;0.055;0.065;0.95;1" dur="{dur}s" repeatCount="indefinite"/></image></g>'
              f'</g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
              f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
