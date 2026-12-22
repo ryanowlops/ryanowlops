@@ -352,7 +352,7 @@ def radar(d):
         motion_path += f" Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}"
 
     def beam(scale):
-        """Kamehameha shooting OUT of the hands (hands at sprite right edge)."""
+        """Kamehameha: charge small at the hands, then grow big and fire."""
         hx, hy = 50 * scale, -6 * scale
         parts = ""
         for i in range(7):
@@ -360,28 +360,51 @@ def radar(d):
             parts += (f'<circle cx="{hx}" cy="{hy + dy}" r="{3.2 - abs(i - 3) * 0.4:.1f}" fill="#bae6fd">'
                       f'<animate attributeName="cx" values="{hx};{hx + 220}" dur="0.55s" '
                       f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/>'
-                      f'<animate attributeName="opacity" values="1;0" dur="0.55s" '
-                      f'begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/></circle>')
-        def layer(y, h, fill, op):
-            return (f'<rect x="{hx}" y="{hy + y}" width="30" height="{h}" rx="{h / 2}" '
-                    f'fill="{fill}" opacity="{op}">'
-                    f'<animate attributeName="width" values="30;30;232;205;218;30" '
-                    f'keyTimes="0;0.14;0.22;0.5;0.82;1" '
-                    f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                    f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/></rect>')
+                      f'<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.3;0.45;1" '
+                      f'dur="0.55s" begin="-{i * 0.08:.2f}s" repeatCount="indefinite"/></circle>')
+        def layer(h, fill, op):
+            # height grows from a thread to full thickness after charging
+            hs = [h * f for f in (0.12, 0.12, 0.35, 1.0, 0.92, 1.0, 0.12)]
+            heights = ";".join(f"{v:.1f}" for v in hs)
+            ys = ";".join(f"{hy - v / 2:.1f}" for v in hs)
+            return (f'<rect x="{hx}" y="{hy - hs[0] / 2:.1f}" width="8" height="{hs[0]:.1f}" '
+                    f'rx="4" fill="{fill}" opacity="{op}">'
+                    f'<animate attributeName="width" values="8;8;60;232;205;218;8" '
+                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
+                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="height" values="{heights}" '
+                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
+                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="y" values="{ys}" '
+                    f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
+                    f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                    f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/></rect>')
         return (f'<g>'
-                f'<ellipse cx="{hx}" cy="{hy}" rx="15" ry="12" fill="#7dd3fc" opacity=".6">'
-                f'<animate attributeName="rx" values="10;18;10" dur="0.5s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values=".35;.75;.35" dur="0.5s" repeatCount="indefinite"/>'
-                f'</ellipse>'
-                + layer(-11, 22, "#38bdf8", ".45")
-                + layer(-6, 12, "#7dd3fc", ".85")
-                + layer(-2.5, 5, "#ffffff", "1")
-                + f'<ellipse cx="{hx + 30}" cy="{hy}" rx="16" ry="14" fill="#bae6fd" opacity=".85">'
-                  f'<animate attributeName="cx" values="{hx + 30};{hx + 30};{hx + 232};{hx + 205};{hx + 218};{hx + 30}" '
-                  f'keyTimes="0;0.14;0.22;0.5;0.82;1" '
-                  f'keySplines="0.4 0 0.6 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                  f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/></ellipse>'
+                # charging orb: small -> big -> burst
+                f'<circle cx="{hx}" cy="{hy}" r="3" fill="#7dd3fc" opacity=".7">'
+                f'<animate attributeName="r" values="3;3;9;17;12;15;3" '
+                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" '
+                f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.2 0 0.4 1;0.1 0.9 0.2 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values=".5;.6;.8;1;.85;.9;.5" '
+                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+                f'<circle cx="{hx}" cy="{hy}" r="2" fill="#ffffff">'
+                f'<animate attributeName="r" values="2;2;5;9;7;8;2" '
+                f'keyTimes="0;0.08;0.2;0.32;0.46;0.85;1" dur="2.2s" repeatCount="indefinite"/></circle>'
+                + layer(26, "#38bdf8", ".45")
+                + layer(15, "#7dd3fc", ".85")
+                + layer(6, "#ffffff", "1")
+                + f'<ellipse cx="{hx + 8}" cy="{hy}" rx="6" ry="5" fill="#bae6fd" opacity=".9">'
+                  f'<animate attributeName="cx" values="{hx + 8};{hx + 8};{hx + 60};{hx + 232};{hx + 205};{hx + 218};{hx + 8}" '
+                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" '
+                  f'keySplines="0.4 0 0.6 1;0.3 0 0.7 1;0.05 0.9 0.1 1;0.3 0 0.7 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
+                  f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
+                  f'<animate attributeName="ry" values="2;2;6;16;14;15;2" '
+                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" dur="2.2s" repeatCount="indefinite"/>'
+                  f'<animate attributeName="rx" values="3;3;9;18;16;17;3" '
+                  f'keyTimes="0;0.3;0.38;0.46;0.62;0.85;1" dur="2.2s" repeatCount="indefinite"/></ellipse>'
                 + parts + '</g>')
 
     def flyer(begin, opacity, scale):
@@ -392,11 +415,11 @@ def radar(d):
                 f'<animateTransform attributeName="transform" type="translate" '
                 f'values="0 0;-7 2;3 -2;-9 1;0 0" keyTimes="0;0.14;0.2;0.3;1" '
                 f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
-                f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/>'
+                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
                 f'<animateTransform attributeName="transform" type="scale" additive="sum" '
                 f'values="1 1;0.94 1.07;1.09 0.93;0.97 1.04;1 1" keyTimes="0;0.14;0.2;0.34;1" '
                 f'keySplines="0.4 0 0.6 1;0.1 0.9 0.2 1;0.3 0 0.7 1;0.4 0 0.6 1" '
-                f'calcMode="spline" dur="1.8s" repeatCount="indefinite"/>'
+                f'calcMode="spline" dur="2.2s" repeatCount="indefinite"/>'
                 f'<animateTransform attributeName="transform" type="translate" additive="sum" '
                 f'values="0 0;0 -5;0 0" keyTimes="0;0.5;1" '
                 f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
