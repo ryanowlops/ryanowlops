@@ -373,7 +373,7 @@ def radar(d):
                  f'<animate attributeName="stroke-dashoffset" '
                  f'values="340;340;{340 - blen:.0f};340" '
                  f'keyTimes="0;0.06;0.88;1" '
-                 f'keySplines="0.4 0 0.6 1;0.22 0.61 0.36 1;0.4 0 0.6 1" '
+                 f'keySplines="0.4 0 0.6 1;0.33 0.5 0.67 0.5;0.4 0 0.6 1" '
                  f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
                  f'keyTimes="0;0.08;0.9;0.97;1" dur="{dur}s" repeatCount="indefinite"/>'
@@ -388,10 +388,10 @@ def radar(d):
                 f'repeatCount="indefinite"/>'
                 f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
                 f'calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;0.06;0.88;1" '
-                f'keySplines="0.4 0 0.6 1;0.22 0.61 0.36 1;0.4 0 0.6 1" '
+                f'keySplines="0.4 0 0.6 1;0.33 0.5 0.67 0.5;0.4 0 0.6 1" '
                 f'rotate="auto" path="{beam_path}"/>'
                 f'<g><animateTransform attributeName="transform" type="scale" '
-                f'values="1.18 0.86;1.3 0.8;1.18 0.86" keyTimes="0;0.5;1" '
+                f'values="1.12 0.9;1.2 0.85;1.12 0.9" keyTimes="0;0.5;1" '
                 f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
                 f'dur="0.55s" repeatCount="indefinite"/>'
                 f'<circle r="{30 * scale:.0f}" fill="#38bdf8" opacity=".28">'
@@ -438,16 +438,17 @@ def radar(d):
                  f'dur="{dur}s" repeatCount="indefinite"/>'
                  f'<image href="data:image/webp;base64,{goku_frames[i]}" x="-105" y="-82" '
                  f'width="210" height="164" opacity="0">'
-                 f'<animate attributeName="opacity" calcMode="discrete" '
+                 f'<animate attributeName="opacity" calcMode="spline" '
+                 f'keySplines="{";".join(["0.37 0 0.63 1"] * (len(okt.split(";")) - 1))}" '
                  f'values="{op}" keyTimes="{okt}" dur="{dur}s" '
                  f'repeatCount="indefinite"/></image></g>'
                  for i, (tx, kt, op, okt) in enumerate([
-                     ("0 0;0 0;0 0", "0;0.01;1", "1;0;0;1", "0;0.01;0.97;1"),          # idle
-                     ("0 0;-6 2;-6 2;0 0", "0;0.025;0.9;1", "0;1;0;0", "0;0.01;0.025;1"),  # cup hands
-                     ("-6 2;-14 5;-16 6;-14 5", "0;0.04;0.055;1", "0;1;0;0", "0;0.025;0.055;1"),  # charge crouch
-                     ("-14 5;18 -4;18 -4", "0;0.07;1", "0;1;0;0", "0;0.055;0.07;1"),   # thrust
-                     ("18 -4;8 1;12 -2;8 1;12 -2;8 1", "0;0.1;0.3;0.5;0.7;0.9", "0;1;0;0", "0;0.07;0.9;1"),  # firing strain
-                     ("8 1;2 4;0 0", "0;0.94;1", "0;1;0;0", "0;0.9;0.97;1"),          # recover
+                     ("0 0;0 0;0 0", "0;0.01;1", "1;1;0;0;1;1", "0;0.008;0.014;0.965;0.975;1"),          # idle
+                     ("0 0;-6 2;-6 2;0 0", "0;0.025;0.9;1", "0;0;1;1;0;0", "0;0.008;0.014;0.022;0.028;1"),  # cup hands
+                     ("-6 2;-14 5;-16 6;-14 5", "0;0.04;0.055;1", "0;0;1;1;0;0", "0;0.022;0.028;0.052;0.058;1"),  # charge crouch
+                     ("-14 5;18 -4;18 -4", "0;0.07;1", "0;0;1;1;0;0", "0;0.052;0.058;0.067;0.073;1"),   # thrust
+                     ("18 -4;8 1;12 -2;8 1;12 -2;8 1", "0;0.1;0.3;0.5;0.7;0.9", "0;0;1;1;0;0", "0;0.067;0.073;0.897;0.903;1"),  # firing strain
+                     ("8 1;2 4;0 0", "0;0.94;1", "0;0;1;1;0;0", "0;0.897;0.903;0.965;0.975;1"),          # recover
                  ]))
              + f'</g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
