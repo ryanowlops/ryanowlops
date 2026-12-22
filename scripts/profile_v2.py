@@ -304,7 +304,7 @@ def radar(d):
 
     def center(wi, di):
         return gx + wi * step + cell / 2, gy + di * step + cell / 2
-    points = [(-90, gy + 3 * step)] + [center(*p) for p in lit] + [(w + 110, gy + 3 * step)]
+    points = [(-90, gy + 3 * step)] + [center(*p) for p in lit] + [(center(*lit[-1])[0] + 12, center(*lit[-1])[1])]
     dists = [0.0]
     for (x1, y1), (x2, y2) in zip(points, points[1:]):
         dists.append(dists[-1] + ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5)
@@ -333,8 +333,8 @@ def radar(d):
             if (wi, di) in eat:
                 t = eat[(wi, di)]
                 tp = min(0.99, t + 0.014)
-                anim = (f'<animate attributeName="opacity" values="1;1;0.15;0.15;1" '
-                        f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};0.985;1" '
+                anim = (f'<animate attributeName="opacity" values="1;1;0.35;1;1" '
+                        f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};{min(0.98, t + 0.03):.4f};1" '
                         f'dur="{dur}s" repeatCount="indefinite"/>'
                         f'<animate attributeName="width" values="{cell};{cell};{cell + 10};{cell}" '
                         f'keyTimes="0;{max(0, t - 0.004):.4f};{t:.4f};{tp:.4f}" '
@@ -353,27 +353,53 @@ def radar(d):
     hands_x, hands_y = 232, gy + 3 * step - 14
     beam_path = f"M{hands_x} {hands_y} L{points[1][0]:.0f} {points[1][1]:.0f}" + motion_path[motion_path.index(" Q"):]
     # approximate beam length for dash drawing
-    blen = sum(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
-               for (x1, y1), (x2, y2) in zip([(hands_x, hands_y)] + points[1:], points[1:]))
+    # true curve length (sampled) so comet tail stays glued to the orb
+    blen = ((points[1][0] - hands_x) ** 2 + (points[1][1] - hands_y) ** 2) ** 0.5
+    for (x1, y1), (x2, y2) in zip(points[1:], points[2:]):
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - min(22, abs(x2 - x1) * 0.16 + 5)
+        px, py = x1, y1
+        for i in range(1, 21):
+            u = i / 20
+            qx = (1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u ** 2 * x2
+            qy = (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u ** 2 * y2
+            blen += ((qx - px) ** 2 + (qy - py) ** 2) ** 0.5
+            px, py = qx, qy
     for width, color, op in [(16, "#38bdf8", ".35"), (9, "#7dd3fc", ".8"), (4, "#ffffff", "1")]:
         body += (f'<path d="{beam_path}" fill="none" stroke="{color}" stroke-width="{width}" '
                  f'stroke-linecap="round" stroke-linejoin="round" opacity="{op}" '
-                 f'stroke-dasharray="{blen:.0f}" stroke-dashoffset="{blen:.0f}">'
+                 f'stroke-dasharray="190 10000" stroke-dashoffset="190">'
                  f'<animate attributeName="stroke-dashoffset" '
-                 f'values="{blen:.0f};{blen:.0f};0;0;{blen:.0f}" '
+                 f'values="190;190;{190 - blen:.0f};{190 - blen:.0f};190" '
                  f'keyTimes="0;0.06;0.88;0.96;1" '
-                 f'keySplines="0.4 0 0.6 1;0.25 0.1 0.25 1;0.4 0 0.6 1;0.6 0 0.9 0.4" '
-                 f'calcMode="spline" dur="{dur}s" repeatCount="indefinite"/>'
+                 f'calcMode="linear" dur="{dur}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="opacity" values="0;{op};{op};0;0" '
                  f'keyTimes="0;0.08;0.9;0.97;1" dur="{dur}s" repeatCount="indefinite"/></path>')
     # beam head orb travelling the same path
-    body += (f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" '
-             f'keyTimes="0;0.06;0.1;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<animateMotion dur="{dur}s" repeatCount="indefinite" calcMode="paced" '
-             f'keyPoints="0;0;1;1" keyTimes="0;0.06;0.88;1" path="{beam_path}"/>'
-             f'<circle r="17" fill="#7dd3fc" opacity=".45">'
-             f'<animate attributeName="r" values="13;20;13" dur="0.6s" repeatCount="indefinite"/></circle>'
-             f'<circle r="9" fill="#bae6fd"/><circle r="4.5" fill="#ffffff"/></g>')
+    def orb(begin, opacity, scale):
+        return (f'<g opacity="{opacity}">'
+                f'<animate attributeName="opacity" values="0;0;{opacity};{opacity};0" '
+                f'keyTimes="0;0.06;0.1;0.9;0.97" dur="{dur}s" begin="{begin}s" '
+                f'repeatCount="indefinite"/>'
+                f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" '
+                f'calcMode="spline" keyPoints="0;0;1;1" keyTimes="0;0.06;0.88;1" '
+                f'keySplines="0.4 0 0.6 1;0.22 0.61 0.36 1;0.4 0 0.6 1" '
+                f'rotate="auto" path="{beam_path}"/>'
+                f'<g><animateTransform attributeName="transform" type="scale" '
+                f'values="1.18 0.86;1.3 0.8;1.18 0.86" keyTimes="0;0.5;1" '
+                f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
+                f'dur="0.55s" repeatCount="indefinite"/>'
+                f'<circle r="{30 * scale:.0f}" fill="#38bdf8" opacity=".28">'
+                f'<animate attributeName="r" values="{24 * scale:.0f};{34 * scale:.0f};{24 * scale:.0f}" '
+                f'dur="0.55s" repeatCount="indefinite"/></circle>'
+                f'<circle r="{19 * scale:.0f}" fill="#7dd3fc" opacity=".75">'
+                f'<animate attributeName="r" values="{16 * scale:.0f};{21 * scale:.0f};{16 * scale:.0f}" '
+                f'dur="0.55s" repeatCount="indefinite"/></circle>'
+                f'<circle r="{11 * scale:.0f}" fill="#bae6fd"/>'
+                f'<circle r="{5.5 * scale:.0f}" fill="#ffffff"/></g></g>')
+    body += orb(-dur + 0.36, 0.18, 0.82)
+    body += orb(-dur + 0.24, 0.3, 0.9)
+    body += orb(-dur + 0.12, 0.45, 0.96)
+    body += orb(0, 1, 1.0)
     # Goku fixed at map head: charge orb small -> big at hands, recoil, bob
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
              f'<animateTransform attributeName="transform" type="translate" additive="sum" '
@@ -385,11 +411,13 @@ def radar(d):
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
              f'<animate attributeName="r" values="3;3;12;20;14;16;3" '
              f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
-             f'<animate attributeName="opacity" values=".6;.7;.9;1;.9;.9;.6" '
-             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/></circle>'
+             f'<animate attributeName="opacity" values=".6;.7;.9;1;0;0;.6" '
+             f'keyTimes="0;0.01;0.035;0.06;0.1;0.97;1" dur="{dur}s" repeatCount="indefinite"/></circle>'
              f'<circle cx="{hands_x}" cy="{hands_y}" r="2" fill="#ffffff">'
              f'<animate attributeName="r" values="2;2;6;10;8;9;2" '
-             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/></circle>')
+             f'keyTimes="0;0.01;0.035;0.06;0.12;0.9;1" dur="{dur}s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="1;1;1;1;0;0;1" '
+             f'keyTimes="0;0.01;0.035;0.06;0.1;0.97;1" dur="{dur}s" repeatCount="indefinite"/></circle>')
     return svg(f"Dragon Radar · {d['total']} contributions", h, body)
 
 
