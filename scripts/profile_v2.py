@@ -415,7 +415,7 @@ def radar(d):
     body += orb(-dur + 0.24, 0.3, 0.9)
     body += orb(-dur + 0.12, 0.45, 0.96)
     body += orb(0, 1, 1.0)
-    # Goku fixed at map head: charge orb small -> big at hands, recoil, bob
+    # Goku PERMANENTLY fixed at map head: no bob, no recoil, only beam moves
     body += (f'<g transform="translate(128 {gy + 3 * step:.0f})">'
              f'<ellipse cx="0" cy="-6" rx="86" ry="104" fill="#38bdf8" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.22;.3;.22;0" '
@@ -425,10 +425,6 @@ def radar(d):
              f'<ellipse cx="0" cy="-6" rx="62" ry="84" fill="#7dd3fc" opacity="0">'
              f'<animate attributeName="opacity" values="0;0;.3;.38;.3;0" '
              f'keyTimes="0;0.02;0.06;0.5;0.9;0.97" dur="{dur}s" repeatCount="indefinite"/></ellipse>'
-             f'<animateTransform attributeName="transform" type="translate" additive="sum" '
-             f'values="0 0;0 -6;0 0" keyTimes="0;0.5;1" '
-             f'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" calcMode="spline" '
-             f'dur="2.4s" repeatCount="indefinite"/>'
              f'<image href="data:image/webp;base64,{goku}" x="-105" y="-82" width="210" height="164"/>'
              f'</g>')
     body += (f'<circle cx="{hands_x}" cy="{hands_y}" r="3" fill="#7dd3fc" opacity=".8">'
