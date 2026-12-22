@@ -10,7 +10,7 @@ import json
 import os
 import random
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -125,24 +125,8 @@ def cover(d):
                    f'<g><animateTransform attributeName="transform" type="rotate" '
                    f'values="0;360;720" dur="{7 + i % 3}s" begin="-{i}s" repeatCount="indefinite"/>'
                    f'{leaf}</g></g>')
-    hour = datetime.now(timezone(timedelta(hours=7))).hour
-    if 5 <= hour < 11:
-        phase, tint, tint_op = "BÌNH MINH TRÊN ĐẢO KAME", "#ff8c42", ".22"
-    elif 11 <= hour < 17:
-        phase, tint, tint_op = "BAN TRƯA TRÊN ĐẢO KAME", "#38bdf8", ".06"
-    elif 17 <= hour < 19:
-        phase, tint, tint_op = "HOÀNG HÔN TRÊN ĐẢO KAME", "#7c3aed", ".30"
-    else:
-        phase, tint, tint_op = "TRĂNG LÊN TRÊN ĐẢO KAME", "#0b1e4b", ".48"
-    body = picture("kame", 0, 0, 1200, 640) + box(0, 0, 1200, 640, tint, f'opacity="{tint_op}"')
-    body += box(0, 320, 1200, 320, "url(#fade)")
-    if phase.startswith("TRĂNG"):
-        body += stars
-        body += ('<circle cx="1050" cy="120" r="44" fill="#fef9c3"/>'
-                 '<circle cx="1050" cy="120" r="60" fill="#fef9c3" opacity=".18">'
-                 '<animate attributeName="r" values="54;68;54" dur="5s" repeatCount="indefinite"/></circle>')
-    body += leaves
-    body += text(64, 92, phase, 19, GOLD, SANS, weight=800, space=5)
+    body = picture("kame", 0, 0, 1200, 640) + box(0, 320, 1200, 320, "url(#fade)") + stars + leaves
+    body += text(64, 92, "SỐ 01 · TẠP CHÍ CHIẾN BINH", 19, GOLD, SANS, weight=800, space=5)
     body += text(60, 512, "SON", 150, CREAM, SERIF, weight=900, space=2)
     body += text(60, 612, "GOKU", 150, ORANGE, SERIF, weight=900, space=2)
     body += text(1136, 512, "@" + USER, 30, CREAM, SERIF, "end", 700)
@@ -178,47 +162,20 @@ def chapter(num, kicker, title_lines, story, art_name, flip=False):
 
 
 def stats(d):
-    """Scouter HUD: scanning ring, count-up power level, real stat bars."""
-    power = 9000 + d["total"] * 7 + d["longest"] * 113
-    body = box(0, 0, 1200, 380, "#04140a")
-    # HUD frame corners
-    for x, y, sx, sy in [(28, 28, 1, 1), (1172, 28, -1, 1), (28, 352, 1, -1), (1172, 352, -1, -1)]:
-        body += (f'<path d="M{x + 44 * sx} {y}H{x}V{y + 44 * sy}" fill="none" '
-                 f'stroke="#22ff88" stroke-width="3"/>')
-    body += text(64, 76, "SCOUTER · ĐO SỨC MẠNH", 19, "#22ff88", SANS, weight=800, space=4)
-    body += text(1136, 76, "@" + USER, 19, "#22ff88", SANS, "end", 800, 2)
-    # scanning ring
-    ring = ('<circle cx="0" cy="0" r="104" fill="none" stroke="#22ff88" stroke-width="2" '
-            'stroke-dasharray="40 14" opacity=".8"/>'
-            '<circle cx="0" cy="0" r="84" fill="none" stroke="#22ff88" stroke-width="1" '
-            'stroke-dasharray="4 8" opacity=".6"/>'
-            '<path d="M0 0L74 -74" stroke="#22ff88" stroke-width="2" opacity=".7"/>')
-    body += (f'<g transform="translate(210 218)"><g>'
-             f'<animateTransform attributeName="transform" type="rotate" values="0;360" '
-             f'dur="14s" repeatCount="indefinite"/>{ring}</g></g>')
-    body += (f'<g transform="translate(210 218)"><circle r="58" fill="none" stroke="#22ff88" '
-             f'stroke-width="1" opacity=".5"><animate attributeName="r" values="30;58;30" '
-             f'dur="3.2s" repeatCount="indefinite"/></circle></g>')
-    # count-up power level (discrete SMIL text)
-    steps = 24
-    values = ";".join(str(round(power * (i + 1) / steps)) for i in range(steps))
-    body += text(210, 210, "POWER LEVEL", 17, "#22ff88", SANS, "middle", 800, 3)
-    # stat bars (real data)
-    bars = [("ĐÓNG GÓP · 12 THÁNG", d["total"], 500, str(d["total"])),
-            ("KỶ LỤC CHUỖI · NGÀY", d["longest"], 30, str(d["longest"])),
-            ("CHUỖI HIỆN TẠI · NGÀY", d["streak"], 30, str(d["streak"]))]
-    y = 140
-    for label, value, cap, shown in bars:
-        frac = min(1.0, value / cap)
-        body += text(430, y, label, 18, "#22ff88", SANS, weight=800, space=2)
-        body += text(1136, y, shown, 30, "#eafff3", SERIF, "end", 900)
-        body += box(430, y + 16, 706, 12, "#0c2b18")
-        body += (f'<rect x="430" y="{y + 16}" width="0" height="12" fill="#22ff88">'
-                 f'<animate attributeName="width" values="0;{706 * frac:.0f}" dur="1.6s" '
-                 f'fill="freeze"/></rect>')
-        y += 82
-    body += text(430, y + 6, "IT'S OVER 9000! · vẫn đang tăng", 20, GOLD, SANS, weight=800, space=1)
-    return svg(f"Scouter · power level {power}", 380, body)
+    body = box(0, 0, 1200, 300, BG)
+    body += text(64, 84, "SỨC MẠNH HIỆN TẠI", 19, GOLD, SANS, weight=800, space=4)
+    body += line(64, 108, 1136, 108)
+    items = [(str(d["total"]), "đóng góp · 12 tháng"),
+             (str(d["longest"]), "ngày · kỷ lục chuỗi"),
+             (str(d["streak"]), "ngày · chuỗi hiện tại"),
+             ("9000+", "power level · vẫn đang tăng")]
+    for i, (v, label) in enumerate(items):
+        x = 64 + i * 272
+        body += text(x, 208, v, 72, CREAM if i < 3 else ORANGE, SERIF, weight=900)
+        body += text(x + 2, 248, label, 19, MUTED, SANS, weight=600)
+        if i:
+            body += line(x - 36, 140, x - 36, 252)
+    return svg("Sức mạnh hiện tại", 300, body)
 
 
 def techniques():
