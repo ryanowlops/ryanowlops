@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg?v=d5ab449a" alt="Current power" width="100%" />
+  <img src="assets/stats.svg?v=a3ee482f" alt="Current power" width="100%" />
 </p>
 
 <p align="center">
