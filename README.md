@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/cover.svg?v=cef26b5a" alt="SON GOKU — @ryanowlops" width="100%" />
+  <img src="assets/cover.svg?v=835c165b" alt="SON GOKU — @ryanowlops" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg?v=a3ee482f" alt="Current power" width="100%" />
+  <img src="assets/stats.svg?v=488d96b0" alt="Current power" width="100%" />
 </p>
 
 <p align="center">
@@ -16,12 +16,12 @@
 
 <p align="center">
   <a href="https://github.com/TheOwlOps/Rogue"><img src="assets/capsule-1.svg?v=f9c3633d" alt="Capsule No.01 · Rogue" width="49%" /></a>
-  <a href="https://github.com/ryanowlops/vemotnha"><img src="assets/capsule-2.svg?v=35f99f61" alt="Capsule No.02 · vemotnha" width="49%" /></a>
+  <a href="https://github.com/ryanowlops/Kora-Hrm"><img src="assets/capsule-2.svg?v=6d39c324" alt="Capsule No.02 · Kora-Hrm" width="49%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TheOwlOps/BoomMarketplace"><img src="assets/capsule-3.svg?v=fcd7d0a4" alt="Capsule No.03 · BoomMarketplace" width="49%" /></a>
-  <a href="https://github.com/ryanowlops/web-hrm-ai"><img src="assets/capsule-4.svg?v=6fcf429d" alt="Capsule No.04 · web-hrm-ai" width="49%" /></a>
+  <a href="https://github.com/ryanowlops/vemotnha"><img src="assets/capsule-3.svg?v=2c7998ff" alt="Capsule No.03 · vemotnha" width="49%" /></a>
+  <a href="https://github.com/TheOwlOps/BoomMarketplace"><img src="assets/capsule-4.svg?v=9bacd339" alt="Capsule No.04 · BoomMarketplace" width="49%" /></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=08475736" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=616db7e2" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
 </p>
 
 <p align="center">
