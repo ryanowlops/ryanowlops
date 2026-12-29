@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/cover.svg?v=835c165b" alt="SON GOKU — @ryanowlops" width="100%" />
+  <img src="assets/cover.svg?v=bff11a2e" alt="SON GOKU — @ryanowlops" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg?v=488d96b0" alt="Current power" width="100%" />
+  <img src="assets/stats.svg?v=77ed2bb7" alt="Current power" width="100%" />
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/TheOwlOps/Rogue"><img src="assets/capsule-1.svg?v=f9c3633d" alt="Capsule No.01 · Rogue" width="49%" /></a>
-  <a href="https://github.com/ryanowlops/Kora-Hrm"><img src="assets/capsule-2.svg?v=6d39c324" alt="Capsule No.02 · Kora-Hrm" width="49%" /></a>
+  <a href="https://github.com/ryanowlops/Kora-Hrm"><img src="assets/capsule-2.svg?v=4acaa046" alt="Capsule No.02 · Kora-Hrm" width="49%" /></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=616db7e2" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=004ee061" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
 </p>
 
 <p align="center">
