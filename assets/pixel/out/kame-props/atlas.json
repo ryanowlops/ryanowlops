@@ -1,0 +1,44 @@
+{
+  "format": "pixel-art-studio-atlas-v1",
+  "name": "kame-props",
+  "image": "atlas.png",
+  "canvas": [
+    32,
+    32
+  ],
+  "size": [
+    65,
+    32
+  ],
+  "padding": 1,
+  "frames": [
+    {
+      "name": "pixel-moon",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "duration_ms": 200,
+      "pivot": [
+        16,
+        28
+      ]
+    },
+    {
+      "name": "kame-house",
+      "rect": [
+        33,
+        0,
+        32,
+        32
+      ],
+      "duration_ms": 200,
+      "pivot": [
+        16,
+        28
+      ]
+    }
+  ]
+}

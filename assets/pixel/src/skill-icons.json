@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "name": "skill-icons",
+  "canvas": [
+    16,
+    16
+  ],
+  "pivot": [
+    8,
+    8
+  ],
+  "palette": {
+    "o": "#181224",
+    "w": "#f8fafc",
+    "c": "#bae6fd",
+    "b": "#38bdf8",
+    "B": "#1d4ed8",
+    "n": "#1e3a8a",
+    "y": "#fde047",
+    "g": "#f59e0b",
+    "d": "#b45309",
+    "p": "#c084fc",
+    "P": "#7e22ce",
+    "e": "#4ade80",
+    "E": "#15803d",
+    "r": "#fb923c",
+    "R": "#c2410c",
+    "s": "#cbd5e1",
+    "m": "#64748b",
+    "k": "#334155"
+  },
+  "frames": [
+    {
+      "name": "ts-react",
+      "duration_ms": 150,
+      "rows": [
+        "................",
+        ".....oooooo.....",
+        "...oocbbbbBoo...",
+        "..ocwbbbbbBBBo..",
+        ".ocwbbccccbBBBo.",
+        ".ocbbccwwccbBBo.",
+        "ocbbbcwbbwcbBBBo",
+        "ocbbbcwbbwcbBBBo",
+        "obbbbcwbbwcbBBno",
+        "obbbbbccccbBBBno",
+        ".obbbbbbbbbBBno.",
+        ".oBBBBbbbbBBBno.",
+        "..oBBBBBBBBBno..",
+        "...ooBBBBnnno...",
+        ".....oooooo.....",
+        "................"
+      ]
+    },
+    {
+      "name": "python-flask",
+      "duration_ms": 150,
+      "rows": [
+        ".....oooooo.....",
+        ".....osssmo.....",
+        "......omko......",
+        "......osmo......",
+        ".....oosmoo.....",
+        "....oosssmoo....",
+        "...ooswccssmo...",
+        "..ooscbbbbbsko..",
+        ".oosbbbeeeebsko.",
+        ".osbbeeewweebko.",
+        ".osbeeeeeeeebko.",
+        ".osbEEEEEEEEbko.",
+        "..osEEEEEEEEko..",
+        "...oossssssko...",
+        "....oooooooo....",
+        "................"
+      ]
+    },
+    {
+      "name": "ai-mcp",
+      "duration_ms": 150,
+      "rows": [
+        "......oooo......",
+        "....ooppppoo....",
+        "...opwppppPPo...",
+        "..opwppwwppPPo..",
+        ".oopppwccwppPoo.",
+        ".oppppcwwcppPPo.",
+        "ooppPpcwwcpPPpoo",
+        "oppPPppccppPPPpo",
+        "oppPPPppppPPPPpo",
+        "oopPPPPppPPPPpoo",
+        ".oPPPPPPPPPPPPo.",
+        ".ooPPPyyyyPPPoo.",
+        "..ooPPyggyPPoo..",
+        "...ooooggdooo...",
+        ".....oooooo.....",
+        "................"
+      ]
+    },
+    {
+      "name": "tauri-desktop",
+      "duration_ms": 150,
+      "rows": [
+        "................",
+        ".oooooooooooooo.",
+        "osssssssssssssmo",
+        "osooooooooooooso",
+        "osonnnnnnnnnnoso",
+        "osonccbbbbbnnoso",
+        "osoncbwbbbbnnoso",
+        "osonbbbbryynnoso",
+        "osonbbbryggnnoso",
+        "osonnnnnnnnnnoso",
+        "osooooooooooooso",
+        "ommmmmmmmmmmmmko",
+        ".oooooosskooooo.",
+        "......ossko.....",
+        "....oosssskoo...",
+        "....ooooooooo..."
+      ]
+    },
+    {
+      "name": "sqlite-docker",
+      "duration_ms": 150,
+      "rows": [
+        "................",
+        "...oooooooooo...",
+        "..occcccccccbo..",
+        ".ocwwccccccbbBo.",
+        ".ooccccccccBBoo.",
+        ".oBooooooooooBo.",
+        ".oBbbccccccBBno.",
+        ".oBbbccccccBBno.",
+        ".oBooooooooooBo.",
+        ".oBbbccccccBBno.",
+        ".oBbbccccccBBno.",
+        ".oBooooooooooBo.",
+        ".oBBBbbbbBBBBno.",
+        "..oBBBBBBBBnno..",
+        "...oooooooooo...",
+        "................"
+      ]
+    },
+    {
+      "name": "github-actions",
+      "duration_ms": 150,
+      "rows": [
+        "................",
+        ".......oooo.....",
+        "......oyyyo.....",
+        ".....oywyyo.....",
+        "....oywyygo.....",
+        "...oywyyggo.....",
+        "..oyyyygggooo...",
+        "..oyyyyyyyggdo..",
+        "..oooggggyyggdo.",
+        ".....oooyyggdo..",
+        ".......oyggdo...",
+        "......oyggdo....",
+        ".....oyggdo.....",
+        ".....ogddo......",
+        ".....oooo.......",
+        "................"
+      ]
+    }
+  ]
+}

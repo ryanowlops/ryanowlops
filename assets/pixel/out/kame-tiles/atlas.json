@@ -1,0 +1,240 @@
+{
+  "format": "pixel-art-studio-atlas-v1",
+  "name": "kame-tiles",
+  "image": "atlas.png",
+  "canvas": [
+    16,
+    16
+  ],
+  "size": [
+    67,
+    67
+  ],
+  "padding": 1,
+  "frames": [
+    {
+      "name": "sky-0",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-1",
+      "rect": [
+        17,
+        0,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-2",
+      "rect": [
+        34,
+        0,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-3",
+      "rect": [
+        51,
+        0,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-star-a",
+      "rect": [
+        0,
+        17,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-star-b",
+      "rect": [
+        17,
+        17,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sky-star-c",
+      "rect": [
+        34,
+        17,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "mtn-peak",
+      "rect": [
+        51,
+        17,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "mtn-low",
+      "rect": [
+        0,
+        34,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sea-top",
+      "rect": [
+        17,
+        34,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sea-shimmer",
+      "rect": [
+        34,
+        34,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sea-deep",
+      "rect": [
+        51,
+        34,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sea-shimmer-deep",
+      "rect": [
+        0,
+        51,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sand-left",
+      "rect": [
+        17,
+        51,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sand-mid",
+      "rect": [
+        34,
+        51,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "sand-right",
+      "rect": [
+        51,
+        51,
+        16,
+        16
+      ],
+      "duration_ms": 100,
+      "pivot": [
+        8,
+        16
+      ]
+    }
+  ]
+}

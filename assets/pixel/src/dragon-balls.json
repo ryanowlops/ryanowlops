@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "name": "dragon-balls",
+  "canvas": [
+    16,
+    16
+  ],
+  "pivot": [
+    8,
+    8
+  ],
+  "palette": {
+    "o": "#181224",
+    "w": "#fffbeb",
+    "h": "#fde047",
+    "y": "#fbbf24",
+    "a": "#f59e0b",
+    "d": "#c2410c",
+    "k": "#7c2d12",
+    "r": "#dc2626",
+    "R": "#991b1b",
+    "g": "#4ade80",
+    "G": "#16a34a",
+    "e": "#166534",
+    "s": "#cbd5e1",
+    "m": "#64748b",
+    "n": "#334155"
+  },
+  "frames": [
+    {
+      "name": "ball-1",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyaaaaaaaaddo",
+        "ohyyyaaaaaaaaddo",
+        "oyyyaaaraaaaaddo",
+        "oyyaaaaRaaaaaddo",
+        "oyaaaaaaaaaaaddo",
+        "oaaaaaaaaaaaddko",
+        ".oaaaaaaaaaddko.",
+        ".odaaaaaaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-2",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyaaaaaaaaddo",
+        "ohyyyaaaaaaaaddo",
+        "oyyyaraaaaaaaddo",
+        "oyyaaRaaaaraaddo",
+        "oyaaaaaaaaRaaddo",
+        "oaaaaaaaaaaaddko",
+        ".oaaaaaaaaaddko.",
+        ".odaaaaaaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-3",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyaaraaaaaddo",
+        "ohyyyaaRaaaaaddo",
+        "oyyyaaaaaaaaaddo",
+        "oyyaaaaaaaaaaddo",
+        "oyaaaraaaaraaddo",
+        "oaaaaRaaaaRaddko",
+        ".oaaaaaaaaaddko.",
+        ".odaaaaaaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-4",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyaraaaaaaddo",
+        "ohyyyaRaaaraaddo",
+        "oyyyaaaaaaRaaddo",
+        "oyyaaaaaaaaaaddo",
+        "oyaaaraaaaaaaddo",
+        "oaaaaRaaaraaddko",
+        ".oaaaaaaaRaddko.",
+        ".odaaaaaaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-5",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyaaraaaaaddo",
+        "ohyyyaaRaaaaaddo",
+        "oyyyaraaaaraaddo",
+        "oyyaaRaaaaRaaddo",
+        "oyaaaaaaaaaaaddo",
+        "oaaaaaraaraaddko",
+        ".oaaaaRaaRaddko.",
+        ".odaaaaaaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-6",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyyaaaaado.",
+        "ohyyyraaaraaaddo",
+        "ohyyyRaaaRaaaddo",
+        "oyyyaaaaaaaaaddo",
+        "oyyaraaaraaraddo",
+        "oyaaRaaaRaaRaddo",
+        "oaaaaaaaaaaaddko",
+        ".oaaaaaraaaddko.",
+        ".odaaaaRaaaddko.",
+        "..oddaaaaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "ball-7",
+      "duration_ms": 200,
+      "rows": [
+        ".....oooooo.....",
+        "...oohhyyaaoo...",
+        "..ohwwhyyaaado..",
+        ".ohwwhyyyaaaado.",
+        ".ohwhyyraaaaado.",
+        "ohyyyaaRaaaaaddo",
+        "ohyyraaaaaraaddo",
+        "oyyyRaaaaaRaaddo",
+        "oyyaaaaraaaaaddo",
+        "oyaaaaaRaaaaaddo",
+        "oaaaraaaaaraddko",
+        ".oaaRaaaaaRddko.",
+        ".odaaaaraaaddko.",
+        "..oddaaRaaddko..",
+        "...oodddddkoo...",
+        ".....oooooo....."
+      ]
+    },
+    {
+      "name": "scouter",
+      "duration_ms": 200,
+      "rows": [
+        "................",
+        "................",
+        ".....ooooooo....",
+        "...oosssssmmo...",
+        "..osssmmmmmmno..",
+        ".osmmmooooooo...",
+        ".osmmoggggggGo..",
+        ".osmmogwwgggGo..",
+        ".osmmoggwgggGo..",
+        ".osmnoggggGGGo..",
+        ".osnnogGGGeGeo..",
+        "..onnoooooooo...",
+        "...oonnnno......",
+        "................",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

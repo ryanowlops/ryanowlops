@@ -1,41 +1,19 @@
 <p align="center">
-  <img src="assets/cover.svg?v=bff11a2e" alt="SON GOKU — @ryanowlops" width="100%" />
+  <img src="assets/hero.svg?v=b9fd2053" alt="ACT I · Mount Paozu — Kid Goku &amp; Flying Nimbus" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg?v=77ed2bb7" alt="Current power" width="100%" />
+  <img src="assets/training.svg?v=91a9ae54" alt="ACT II · Kame Island — Master Roshi, Kid Goku &amp; Krillin" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/techniques.svg?v=ce19ecf6" alt="Skills" width="100%" />
+  <img src="assets/arsenal.svg?v=9c2bb82d" alt="ACT III · 21st World Martial Arts Tournament" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/capsules.svg?v=7f48fbbf" alt="Capsule Corp — click a capsule to open the repo" width="100%" />
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=b334ebbf" alt="ACT IV · Bulma&#x27;s Dragon Radar — Kid Goku Kamehameha" width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TheOwlOps/Rogue"><img src="assets/capsule-1.svg?v=f9c3633d" alt="Capsule No.01 · Rogue" width="49%" /></a>
-  <a href="https://github.com/ryanowlops/Kora-Hrm"><img src="assets/capsule-2.svg?v=4acaa046" alt="Capsule No.02 · Kora-Hrm" width="49%" /></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ryanowlops/vemotnha"><img src="assets/capsule-3.svg?v=2c7998ff" alt="Capsule No.03 · vemotnha" width="49%" /></a>
-  <a href="https://github.com/TheOwlOps/BoomMarketplace"><img src="assets/capsule-4.svg?v=9bacd339" alt="Capsule No.04 · BoomMarketplace" width="49%" /></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ryanowlops/NoticationBank"><img src="assets/capsule-5.svg?v=63d5abb1" alt="Capsule No.05 · NoticationBank" width="49%" /></a>
-</p>
-
-<p align="center">
-  <img src="assets/allies.svg?v=029e1921" alt="AI allies" width="100%" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=004ee061" alt="Dragon Radar — 12 months of contributions" width="100%" /></a>
-</p>
-
-<p align="center">
-  <a href="https://t.me/ryanowlops"><img src="assets/closing.svg?v=52edbbba" alt="The journey continues" width="100%" /></a>
+  <a href="https://t.me/ryanowlops"><img src="assets/summon.svg?v=bab60759" alt="FINALE · Arise, Eternal Dragon Shenron!" width="100%" /></a>
 </p>

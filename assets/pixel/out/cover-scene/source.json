@@ -1,0 +1,104 @@
+{
+  "name": "kame-island-cover",
+  "tile_size": 16,
+  "size": [
+    19,
+    10
+  ],
+  "tilesets": [
+    "inputs/kame-tiles.json",
+    "inputs/kame-props.json"
+  ],
+  "layers": [
+    {
+      "name": "sky",
+      "parallax": 0.1,
+      "legend": {
+        "0": "sky-0",
+        "a": "sky-star-a",
+        "c": "sky-star-c",
+        "1": "sky-1",
+        "b": "sky-star-b",
+        "2": "sky-2",
+        "3": "sky-3"
+      },
+      "rows": [
+        "0a000c000a000000000",
+        "000a0000000c0000000",
+        "11b111111b111111111",
+        "11111b1111111b11111",
+        "2222222222222222222",
+        "3333333333333333333",
+        "3333333333333333333",
+        "3333333333333333333",
+        "3333333333333333333",
+        "3333333333333333333"
+      ]
+    },
+    {
+      "name": "mountains",
+      "parallax": 0.3,
+      "legend": {
+        "p": "mtn-peak",
+        "l": "mtn-low"
+      },
+      "rows": [
+        "...................",
+        "...................",
+        "...................",
+        "...................",
+        "...................",
+        "..lpl..lp..lpl.....",
+        "...................",
+        "...................",
+        "...................",
+        "..................."
+      ]
+    },
+    {
+      "name": "ocean",
+      "parallax": 0.6,
+      "legend": {
+        "t": "sea-top",
+        "h": "sea-shimmer",
+        "s": "sea-shimmer-deep",
+        "d": "sea-deep",
+        "L": "sand-left",
+        "M": "sand-mid",
+        "R": "sand-right"
+      },
+      "rows": [
+        "...................",
+        "...................",
+        "...................",
+        "...................",
+        "...................",
+        "...................",
+        "ttttttttttttttthhht",
+        "ddddddddddLMMRddssd",
+        "ddddddddddddddddssd",
+        "ddddddddddddddddddd"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "tile": [
+        16,
+        2
+      ],
+      "sprite": "pixel-moon",
+      "dx": 4,
+      "seat": 0
+    },
+    {
+      "tile": [
+        12,
+        7
+      ],
+      "sprite": "kame-house",
+      "dx": 0,
+      "seat": 6
+    }
+  ]
+}
