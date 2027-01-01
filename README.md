@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/hero.svg?v=ec439438" alt="ACT I · Mount Paozu — Kid Goku &amp; Flying Nimbus" width="100%" />
+  <img src="assets/hero.svg?v=0fbe918c" alt="ACT I · Mount Paozu — Kid Goku &amp; Flying Nimbus" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/training.svg?v=013c8da7" alt="ACT II · Kame Island — Master Roshi, Kid Goku &amp; Krillin" width="100%" />
+  <img src="assets/training.svg?v=5fe15c35" alt="ACT II · Kame Island — Master Roshi, Kid Goku &amp; Krillin" width="100%" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=5ffdf602" alt="ACT IV · Bulma&#x27;s Dragon Radar — Kid Goku Kamehameha" width="100%" /></a>
+  <a href="https://github.com/ryanowlops"><img src="assets/radar.svg?v=5fa35c74" alt="ACT IV · Bulma&#x27;s Dragon Radar — Kid Goku Kamehameha" width="100%" /></a>
 </p>
 
 <p align="center">
